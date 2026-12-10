@@ -1731,6 +1731,12 @@ a.coming-item:focus-visible span {
   font-size: 0.95rem;
 }
 
+.footer__thanks {
+  margin: 1.5rem 0 0;
+  color: var(--fog);
+  font-size: 0.85rem;
+}
+
 .footer a:hover {
   text-decoration: underline;
 }
