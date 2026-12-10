@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Resume guide | InfoSec Wizard</title>
+    <meta
+      name="description"
+      content="Click through an example entry-level cybersecurity resume, section by section: what goes in each part, what to cut, and how to check it."
+    />
+    <link rel="canonical" href="./resume-guide.html" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/site.css?v=24" />
+    <link rel="stylesheet" href="css/guides.css?v=5" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" data-nav>
+      <nav class="nav__pill" aria-label="Primary">
+        <a class="nav__brand" href="./" aria-label="InfoSec Wizard home">
+          <img class="nav__mark" src="assets/mark.svg" alt="" width="32" height="28" />
+          <span class="nav__word">InfoSec Wizard</span>
+        </a>
+        <div class="nav__links">
+          <a href="./">Home</a>
+          <a href="./roadmap.html">Roadmap</a>
+          <a href="./guides.html" aria-current="page">Guides</a>
+          <a href="./portfolios.html">Portfolios</a>
+          <a href="./faq.html">FAQ</a>
+          <!-- Soon links hidden: Resources / Blogs / Labs / CTFs not built yet.
+          <span class="nav-soon">Resources <small>soon</small></span>
+          <span class="nav-soon">Blogs <small>soon</small></span>
+          <span class="nav-soon">Labs <small>soon</small></span>
+          <span class="nav-soon">CTFs <small>soon</small></span>
+          -->
+        </div>
+        <a class="btn nav__cta" href="https://discord.gg/azdxRmes3Z" target="_blank" rel="noopener">Join the community</a>
+        <button
+          class="nav__trigger"
+          type="button"
+          data-nav-trigger
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <svg class="icon-menu" viewBox="0 0 28 25" fill="currentColor" aria-hidden="true">
+            <path d="M0 5h27V0H0v5Zm0 10h27v-5H0v5Zm0 10h27v-5H0v5Z" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">
+            <path d="M.56 3.54 19.65 22.63l3.53-3.54L4.09 0 .56 3.54Zm22.07 0L3.54 22.63 0 19.09 19.09 0l3.54 3.54Z" />
+          </svg>
+        </button>
+        <div class="nav__glass" aria-hidden="true"></div>
+      </nav>
+      <div class="nav__drawer" id="mobile-menu" data-nav-drawer>
+        <div class="nav__drawer-inner">
+          <a href="./">Home</a>
+          <a href="./roadmap.html">Roadmap</a>
+          <a href="./guides.html" aria-current="page">Guides</a>
+          <a href="./portfolios.html">Portfolios</a>
+          <a href="./faq.html">FAQ</a>
+          <!-- Soon links hidden: Resources / Blogs / Labs / CTFs not built yet.
+          <span class="nav-soon">Resources <small>soon</small></span>
+          <span class="nav-soon">Blogs <small>soon</small></span>
+          <span class="nav-soon">Labs <small>soon</small></span>
+          <span class="nav-soon">CTFs <small>soon</small></span>
+          -->
+          <a href="https://discord.gg/azdxRmes3Z" target="_blank" rel="noopener">Join the community</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="page-fade">
+      <section class="guides-hero">
+        <div class="wrap">
+          <p class="kicker"><a href="./guides.html">guides</a> / resume</p>
+          <h1 class="display">Read your resume like a hiring manager.</h1>
+          <p class="lead">
+            Click any section of the example resume to see what goes there, what to cut, and how to check it. The
+            person is made up. The advice is not. One page is fine; use a second page only for real projects and
+            coursework.
+          </p>
+        </div>
+      </section>
+
+      <section class="hud-band" aria-labelledby="hud-title">
+        <div class="wrap">
+          <div class="hud-bar">
+            <h2 class="hud-bar__title" id="hud-title">Example resume</h2>
+            <p class="hud-bar__meta">Career changer <span aria-hidden="true">/</span> Target: SOC Analyst <span aria-hidden="true">/</span> 2 pages</p>
+          </div>
+
+          <nav class="hud-index" aria-label="Resume sections">
+            <button type="button" data-sec="header"><span>01</span> Header</button>
+            <button type="button" data-sec="summary"><span>02</span> Summary</button>
+            <button type="button" data-sec="skills"><span>03</span> Skills</button>
+            <button type="button" data-sec="certs"><span>04</span> Certifications</button>
+            <button type="button" data-sec="education"><span>05</span> Education</button>
+            <button type="button" data-sec="experience"><span>06</span> Experience</button>
+            <button type="button" data-sec="projects"><span>07</span> Projects</button>
+            <button type="button" data-sec="coursework"><span>08</span> Coursework</button>
+          </nav>
+
+          <div class="hud" data-hud>
+            <div class="hud__pages">
+              <div class="paper" role="group" aria-label="Example resume, page 1 of 2">
+                <p class="paper__tag" aria-hidden="true">Page 01 / 02 <span>Example</span></p>
+
+                <div class="rs rs--header" data-sec="header">
+                  <button class="rs__hit" type="button" data-sec="header"><span class="sr-only">Explain section 1 of 8: Header</span></button>
+                  <span class="rs__label" aria-hidden="true">01 Header</span>
+                  <p class="r-name">Alex Rivera</p>
+                  <p class="r-title">SOC Analyst</p>
+                  <p class="r-contact">Columbus, OH · (555) 010-0187 · alex.rivera@example.com · linkedin.com/in/example · github.com/example</p>
+                </div>
+
+                <div class="rs" data-sec="summary">
+                  <button class="rs__hit" type="button" data-sec="summary"><span class="sr-only">Explain section 2 of 8: Professional summary, your elevator pitch</span></button>
+                  <span class="rs__label" aria-hidden="true">02 Summary: elevator pitch</span>
+                  <p class="r-h">Professional summary</p>
+                  <p>
+                    Former professional musician moving into security operations and looking for my first SOC Analyst
+                    role. Music taught me deliberate practice. Every session starts with one specific weakness. I work on
+                    it until it's measurably better, and I leave knowing what to work on next time. I studied for Security+
+                    and Blue Team Level 1 the same way and earned both in five months. I've kept that routine going in my
+                    home lab, working through attack techniques one at a time and documenting everything I learn in my
+                    portfolio at github.com/example. Right now I'm working on understanding the different process
+                    injection techniques, and next I plan to earn an entry-level pentesting certification so I can better
+                    understand how attackers work.
+                  </p>
+                </div>
+
+                <div class="rs" data-sec="skills">
+                  <button class="rs__hit" type="button" data-sec="skills"><span class="sr-only">Explain section 3 of 8: Technical skills</span></button>
+                  <span class="rs__label" aria-hidden="true">03 Skills</span>
+                  <p class="r-h">Technical skills</p>
+                  <ul class="r-skills">
+                    <li><b>Security tools:</b> Splunk, Sysmon, Wireshark, Kali Linux, NetExec, Kerbrute</li>
+                    <li><b>Systems:</b> Windows 11, Windows Server 2022, Ubuntu Linux</li>
+                    <li><b>Networking:</b> TCP/IP, DNS, SMB, Kerberos, packet analysis</li>
+                    <li><b>Identity:</b> Active Directory, Windows authentication events</li>
+                    <li><b>Scripting:</b> Python, PowerShell</li>
+                    <li><b>Frameworks:</b> MITRE ATT&amp;CK</li>
+                  </ul>
+                </div>
+
+                <div class="rs" data-sec="certs">
+                  <button class="rs__hit" type="button" data-sec="certs"><span class="sr-only">Explain section 4 of 8: Certifications</span></button>
+                  <span class="rs__label" aria-hidden="true">04 Certifications</span>
+                  <p class="r-h">Certifications</p>
+                  <ul class="r-lines">
+                    <li><span><b>CompTIA Security+</b>, CompTIA</span> <span class="r-when">2026</span></li>
+                    <li><span><b>Blue Team Level 1 (BTL1)</b>, Security Blue Team</span> <span class="r-when">2026</span></li>
+                  </ul>
+                </div>
+
+                <div class="rs" data-sec="education">
+                  <button class="rs__hit" type="button" data-sec="education"><span class="sr-only">Explain section 5 of 8: Education</span></button>
+                  <span class="rs__label" aria-hidden="true">05 Education</span>
+                  <p class="r-h">Education</p>
+                  <p class="r-row"><span><b>B.M. Music Performance</b>, Example State University, Columbus, OH</span> <span class="r-when">2016</span></p>
+                </div>
+
+                <div class="rs" data-sec="experience">
+                  <button class="rs__hit" type="button" data-sec="experience"><span class="sr-only">Explain section 6 of 8: Experience</span></button>
+                  <span class="rs__label" aria-hidden="true">06 Experience</span>
+                  <p class="r-h">Experience</p>
+                  <p class="r-row"><span><b>Professional Bassist</b>, Self-employed, Columbus, OH</span> <span class="r-when">2016 – 2025</span></p>
+                  <ul class="r-bullets">
+                    <li>Performed about 100 shows a year with three working bands, learning new sets on short notice by charting each song and drilling the hardest sections first.</li>
+                    <li>Recorded studio sessions for local artists, delivering parts that matched each producer's notes, usually in one or two takes.</li>
+                  </ul>
+                  <p class="r-row"><span><b>Music Instructor</b>, Example Music Studio, Columbus, OH</span> <span class="r-when">2018 – 2025</span></p>
+                  <ul class="r-bullets">
+                    <li>Taught weekly bass lessons to about 25 students, writing a practice plan for each that broke one skill into small steps they could measure.</li>
+                    <li>Kept lesson notes on every student so each week started where the last one ended, and adjusted plans when a student stalled.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="paper" role="group" aria-label="Example resume, page 2 of 2">
+                <p class="paper__tag" aria-hidden="true">Page 02 / 02 <span>Example</span></p>
+
+                <div class="rs" data-sec="projects">
+                  <button class="rs__hit" type="button" data-sec="projects"><span class="sr-only">Explain section 7 of 8: Projects</span></button>
+                  <span class="rs__label" aria-hidden="true">07 Projects</span>
+                  <p class="r-h">Projects</p>
+                  <p class="r-row"><span><b>Home SOC lab: password spraying detection</b></span> <span class="r-when">github.com/example/soc-lab</span></p>
+                  <p class="r-desc">A Windows domain with Sysmon and Splunk, built to practice one attack technique at a time and write a detection for each.</p>
+                  <ul class="r-bullets">
+                    <li>Wrote a Splunk search for password spraying based on Event ID 4625, then tested it with NetExec over SMB and Kerbrute over Kerberos. The Kerberos spray never triggered it because those failures log as Event ID 4771 on the domain controller, so I extended the search to count 4771 failures (code 0x18) across many accounts from one source.</li>
+                    <li>Cut false alerts from a service account with an expired password by excluding that one account and source host, not the whole service account group.</li>
+                  </ul>
+                  <p class="r-row"><span><b>Process injection, one technique at a time</b></span> <span class="r-when">In progress, github.com/example/injection-notes</span></p>
+                  <p class="r-desc">Running each process injection technique in the same lab and recording what Sysmon sees and misses.</p>
+                  <ul class="r-bullets">
+                    <li>Confirmed classic CreateRemoteThread injection shows up as Sysmon Event ID 8, then found that APC injection never creates that event, so I started watching Event ID 10 process access with write and thread permissions instead.</li>
+                    <li>Tested three techniques so far (CreateRemoteThread, APC injection, process hollowing) and recorded which Sysmon events each one produced.</li>
+                  </ul>
+                </div>
+
+                <div class="rs" data-sec="coursework">
+                  <button class="rs__hit" type="button" data-sec="coursework"><span class="sr-only">Explain section 8 of 8: Additional coursework</span></button>
+                  <span class="rs__label" aria-hidden="true">08 Coursework</span>
+                  <p class="r-h">Additional coursework</p>
+                  <ul class="r-lines">
+                    <li><span><b>TryHackMe</b>, SOC Level 1 path: triaged phishing, endpoint, and network alerts in Splunk and Elastic</span> <span class="r-when">2026</span></li>
+                    <li><span><b>Hack The Box Academy</b>, SOC Analyst path: Windows event log and Sysmon analysis, Splunk searches</span> <span class="r-when">In progress</span></li>
+                    <li><span><b>CyberDefenders</b>, network forensics labs: traced command-and-control traffic in packet captures with Wireshark</span> <span class="r-when">2025</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <svg class="hud__link" aria-hidden="true" focusable="false">
+              <path class="hud__line" d="" />
+              <circle class="hud__dot" r="4" />
+              <circle class="hud__ring" r="9" />
+            </svg>
+
+            <aside class="hud-panel" id="hud-panel" aria-labelledby="hud-panel-status" tabindex="-1">
+              <div class="hud-panel__bar">
+                <p id="hud-panel-status" aria-live="polite">Section guide</p>
+                <button class="hud-panel__close" type="button" aria-label="Close section guide">Close</button>
+              </div>
+
+              <div class="tip tip--idle" data-tip="idle">
+                <p class="tip__idx" aria-hidden="true">00</p>
+                <h3 class="tip__title">Pick a section</h3>
+                <p class="tip__lead">
+                  Click any part of the example resume, or use the section list above. Each one opens what it is for,
+                  what to do, what to skip, and how to check yours.
+                </p>
+              </div>
+
+              <article class="tip" data-tip="header" id="tip-header">
+                <p class="tip__idx" aria-hidden="true">01</p>
+                <h3 class="tip__title">Header</h3>
+                <p class="tip__lead">Your name, the job you want, and how to reach you. A recruiter reads this first and decides in seconds.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Put your name, then the job title you are applying for, written the way the listing writes it.</li>
+                      <li>City and state, one phone number, and a plain, professional email.</li>
+                      <li>LinkedIn and GitHub or portfolio links, written short enough to read on paper.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>A photo, your full street address, or your date of birth.</li>
+                      <li>Putting contact details in the Word header or footer. Some application systems do not read it.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Click every link. A dead portfolio link hurts more than no link.</dd>
+                </dl>
+              </article>
+
+              <article class="tip" data-tip="summary" id="tip-summary">
+                <p class="tip__idx" aria-hidden="true">02</p>
+                <h3 class="tip__title">Professional summary</h3>
+                <p class="tip__kicker">Your elevator pitch</p>
+                <p class="tip__lead">The first thing a hiring manager reads. Its one job is to catch their attention so they want to read the rest of your resume.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Open with the role you want and a hook: the thing that makes you worth a closer look.</li>
+                      <li>Show how you work and the value you add through what you actually do: what you chase, build, or fix.</li>
+                      <li>Show who you will be on the team: the one who writes up the fix, takes the odd ticket, or helps the next person.</li>
+                      <li>End on what you are working on now and what is next. It shows you keep growing without saying so.</li>
+                      <li>First person, the way you would say it out loud. Change it for every job.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>"Motivated", "passionate", "detail-oriented", "team player". They name a quality instead of showing it.</li>
+                      <li>A line about why this company, unless you have a real reason.</li>
+                      <li>Anything the rest of the resume does not back up, or that you could not explain in an interview.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Read it out loud. Would a stranger remember one thing about you after hearing it? Could a classmate send it unchanged? Then rewrite it. If you cannot make it specific, leave it off and let the proof speak.</dd>
+                </dl>
+                <a class="tip__tool" href="https://github.com/infosecwizardry/ai-job-hunt-toolkit/blob/main/prompts/professional-summary.md" target="_blank" rel="noopener">Draft it with the toolkit: professional summary prompt</a>
+              </article>
+
+              <article class="tip" data-tip="skills" id="tip-skills">
+                <p class="tip__idx" aria-hidden="true">03</p>
+                <h3 class="tip__title">Technical skills</h3>
+                <p class="tip__lead">A quick scan of the tools you can actually work with. Recruiters and application systems search it for keywords.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Group by type: security tools, systems, networking, identity, scripting, frameworks.</li>
+                      <li>Use the listing's exact names when they are true for you, like "Microsoft Sentinel" instead of just "SIEM".</li>
+                      <li>Plain text, separated by commas.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>Skill bars, star ratings, and percentages.</li>
+                      <li>Soft skills. Show those in your experience bullets instead.</li>
+                      <li>Tools you have only read about.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Every tool here should show up again somewhere else on the resume: in a job, a project, or a course.</dd>
+                </dl>
+              </article>
+
+              <article class="tip" data-tip="certs" id="tip-certs">
+                <p class="tip__idx" aria-hidden="true">04</p>
+                <h3 class="tip__title">Certifications</h3>
+                <p class="tip__lead">Until you have security work history, certs are some of the strongest proof you have, so they sit near the top.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Full cert name, who issued it, and the year you earned it.</li>
+                      <li>A cert you are actively working on, with "In progress" and an expected month and year.</li>
+                      <li>A link to your verification page if the issuer gives you one.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>Certs you have not started.</li>
+                      <li>Course completion badges. Those go under Additional coursework on page 2.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Write each cert the way job listings write it, so a keyword search finds it.</dd>
+                </dl>
+                <a class="tip__tool tip__tool--site" href="./roadmap.html">Which certs to get: the roadmap</a>
+              </article>
+
+              <article class="tip" data-tip="education" id="tip-education">
+                <p class="tip__idx" aria-hidden="true">05</p>
+                <h3 class="tip__title">Education</h3>
+                <p class="tip__lead">List your degree even if it has nothing to do with tech. It shows you can finish something hard, and some employers screen for any degree.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Degree, school, and the year you finished. Still in school? Write "Expected" with the month and year.</li>
+                      <li>Students: put education above experience, and add security clubs or competition teams like CCDC with what you did on them.</li>
+                      <li>A few courses only if they match the job.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>High school.</li>
+                      <li>Your GPA once you have been out of school a few years.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>If the listing asks for a degree, a recruiter should find yours in one glance.</dd>
+                </dl>
+              </article>
+
+              <article class="tip" data-tip="experience" id="tip-experience">
+                <p class="tip__idx" aria-hidden="true">06</p>
+                <h3 class="tip__title">Experience</h3>
+                <p class="tip__lead">Every job counts. Ten years on stage, a help desk, or retail all show how you work. Pick the habits that carry over to a SOC.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Most recent job first: title, employer, city, and dates.</li>
+                      <li>Start each bullet with what you did, then how, then what came of it.</li>
+                      <li>Use numbers you can back up, like shows a year, students taught, or tickets a week.</li>
+                      <li>For a job outside tech, show the habits that transfer: practice, planning, teaching, working under pressure.</li>
+                      <li>Pull the security work out of IT jobs. Investigating account lockouts counts. A plain password reset does not, and dressing it up will not survive a follow-up question.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>"Responsible for" and "duties included". Say what you did.</li>
+                      <li>Making a lab or class exercise sound like work you did on a real company network.</li>
+                      <li>Stretching a job outside tech into security work it was not.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Pick any bullet and ask "how?" If you could not answer that in an interview, fix the bullet or cut it.</dd>
+                </dl>
+                <a class="tip__tool" href="https://github.com/infosecwizardry/ai-job-hunt-toolkit/blob/main/prompts/career-interviewer.md" target="_blank" rel="noopener">Find the work you forgot: career interviewer prompt</a>
+              </article>
+
+              <article class="tip" data-tip="projects" id="tip-projects">
+                <p class="tip__idx" aria-hidden="true">07</p>
+                <h3 class="tip__title">Projects</h3>
+                <p class="tip__lead">Page 2 is where you prove you can do the work. A few strong projects beat a long list.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Two or three projects tied to the job you want. The roadmap's project steps are a good start.</li>
+                      <li>A name, a link to the writeup, and two or three bullets: what you built, the tools, and what you found or produced.</li>
+                      <li>Show growth. The second project should build on the first.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>Tutorial projects followed step by step. Hiring managers have seen them many times.</li>
+                      <li>Projects with no writeup to link.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Can a hiring manager read the linked writeup in five minutes and see how you think?</dd>
+                </dl>
+                <a class="tip__tool" href="https://github.com/infosecwizardry/ai-job-hunt-toolkit/blob/main/prompts/projects-section.md" target="_blank" rel="noopener">Write it up with the toolkit: projects section prompt</a>
+                <a class="tip__tool tip__tool--site" href="./portfolios.html">See member portfolios</a>
+              </article>
+
+              <article class="tip" data-tip="coursework" id="tip-coursework">
+                <p class="tip__idx" aria-hidden="true">08</p>
+                <h3 class="tip__title">Additional coursework</h3>
+                <p class="tip__lead">Lab platform paths and courses show steady practice. List the paths, not every room.</p>
+                <dl class="tip__body">
+                  <dt>Do</dt>
+                  <dd>
+                    <ul>
+                      <li>Platform, path or course name, and the year you finished.</li>
+                      <li>Mark unfinished paths "In progress".</li>
+                      <li>Link completion certificates or public profiles when the platform has them.</li>
+                    </ul>
+                  </dd>
+                  <dt>Skip</dt>
+                  <dd>
+                    <ul>
+                      <li>Every single room or lab.</li>
+                      <li>Counts or ranks you cannot show.</li>
+                    </ul>
+                  </dd>
+                  <dt>Check</dt>
+                  <dd>Each line should connect to the job. For a SOC role, put the SOC and blue team paths first.</dd>
+                </dl>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolkit" aria-labelledby="toolkit-title">
+        <div class="wrap toolkit__inner">
+          <div>
+            <p class="kicker">Build yours</p>
+            <h2 class="display toolkit__title" id="toolkit-title">The AI job hunt toolkit</h2>
+            <p class="toolkit__lead">
+              Free prompts and Claude skills that build your resume from what you have actually done, not from what
+              sounds good. One rule runs through all of them: if you cannot defend it in an interview, it does not go on
+              the page.
+            </p>
+            <a class="btn toolkit__btn" href="https://github.com/infosecwizardry/ai-job-hunt-toolkit" target="_blank" rel="noopener">Open the toolkit on GitHub</a>
+          </div>
+          <ol class="toolkit__steps">
+            <li><b>Career interviewer.</b> Asks about your jobs, labs, and projects one question at a time, and writes down what is true.</li>
+            <li><b>Master list.</b> Everything you have done, in detail. Keep it private and keep adding to it.</li>
+            <li><b>Resume.</b> One resume per job listing, built from the master list, with every line traced back to it.</li>
+            <li><b>Interview practice.</b> Tests every line on the resume before a hiring manager does.</li>
+          </ol>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer page-fade">
+      <div class="wrap">
+        <div class="footer__top">
+          <a class="footer__brand" href="./" aria-label="InfoSec Wizard home">
+            <img src="assets/mark.svg" alt="" width="32" height="28" />
+            <span class="footer__word">InfoSec Wizard</span>
+          </a>
+          <a class="btn" href="https://discord.gg/azdxRmes3Z" target="_blank" rel="noopener">Join the community</a>
+        </div>
+        <div class="footer__meta">
+          <p>A community for breaking in and moving up.</p>
+          <p>© <span id="y">2026</span> InfoSec Wizard.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/site.js?v=9" defer></script>
+    <script src="js/resume-guide.js?v=2" defer></script>
+  </body>
+</html>
