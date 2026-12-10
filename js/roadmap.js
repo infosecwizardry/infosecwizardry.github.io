@@ -1,8 +1,14 @@
 // Exclusive accordion, hash, clickable plates/nodes, and a rail that
-// lights from Start to the open step.
+// lights from Start to the open step. The practical-cert choices stay
+// hidden until the path reaches step 3 (Practical certification), and
+// each choice opens its details in a centered pop-up.
 (() => {
   const board = document.querySelector(".path-board");
   const svg = document.querySelector("[data-lines]");
+  const fork = document.querySelector(".path__step--fork");
+  const modal = document.querySelector(".choice-modal");
+  const modalTitle = document.getElementById("choice-modal-title");
+  const modalBody = modal.querySelector(".choice-modal__body");
   const steps = [...document.querySelectorAll(".path__step[data-index]")];
   const cards = [...document.querySelectorAll(".step-card[id]")];
   const nodes = [...document.querySelectorAll(".path__node[data-goto]")];
@@ -15,22 +21,55 @@
     { from: "n0", to: "n1", upto: 1 },
     { from: "n1", to: "n2", upto: 2 },
     { from: "n2", to: "n3", upto: 3 },
-    { from: "n3", to: "ccd-l1", upto: 3, branch: "ccd-l1" },
-    { from: "n3", to: "btl1", upto: 3, branch: "btl1" },
-    { from: "ccd-l1", to: "n4", upto: 4, branch: "ccd-l1" },
-    { from: "btl1", to: "n4", upto: 4, branch: "btl1" },
+    { from: "n2", to: "n4", upto: 4, choicesClosed: true },
+    // Choices hang off one spine: down from the junction, then across to each card.
+    { from: "n3", to: "ccd-l1", upto: 3, branch: "ccd-l1", spine: "out" },
+    { from: "n3", to: "btl1", upto: 3, branch: "btl1", spine: "out" },
+    { from: "n3", to: "htb-cdsa", upto: 3, branch: "htb-cdsa", spine: "out" },
+    { from: "n3", to: "thm-sal1", upto: 3, branch: "thm-sal1", spine: "out" },
+    { from: "ccd-l1", to: "n4", upto: 4, branch: "ccd-l1", spine: "in" },
+    { from: "btl1", to: "n4", upto: 4, branch: "btl1", spine: "in" },
+    { from: "htb-cdsa", to: "n4", upto: 4, branch: "htb-cdsa", spine: "in" },
+    { from: "thm-sal1", to: "n4", upto: 4, branch: "thm-sal1", spine: "in" },
     { from: "n4", to: "nsoon", dashed: true }
   ];
 
   const toggleOf = (card) => card.querySelector(".step-card__toggle");
   const panelOf = (card) => document.getElementById(toggleOf(card).getAttribute("aria-controls"));
+  const isChoice = (card) => fork.contains(card);
 
   function setOpen(card, open) {
+    card.classList.toggle("is-selected", open);
+    if (isChoice(card)) return;
     const panel = panelOf(card);
     toggleOf(card).setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
     panel.style.height = "";
-    card.classList.toggle("is-selected", open);
+  }
+
+  // A choice stays a same-size tile on the path; its summary, cost and
+  // details are copied into the pop-up, so the row never stretches.
+  function showChoice(card) {
+    modalTitle.textContent = card.querySelector(".display").textContent;
+    const more = card.querySelector(".step-card__more").cloneNode(true);
+    more.hidden = false;
+    modalBody.replaceChildren(
+      card.querySelector(".step-card__sum").cloneNode(true),
+      card.querySelector(".step-card__cost").cloneNode(true),
+      more
+    );
+    if (!modal.open) modal.showModal();
+  }
+
+  function choose(card) {
+    if (current !== card) select(card);
+    showChoice(card);
+  }
+
+  // From a link or the URL: open the pop-up and park the tile in view behind it.
+  function chooseAndShow(card) {
+    choose(card);
+    card.scrollIntoView({ block: "center" });
   }
 
   function paintRoute() {
@@ -53,19 +92,31 @@
     history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
+  // Choices show from Practical certification on. Closing a choice or Projects
+  // keeps them, so nothing vanishes under the pointer; closing Practical
+  // certification itself, or going back to an earlier step, hides them.
+  function showChoicesFor(card, closing) {
+    if (card) return Number(card.closest(".path__step").dataset.index) >= 2;
+    if (closing && closing.id === "practical-cert") return false;
+    return !fork.hidden;
+  }
+
   function select(card, { scroll = false, focus = false } = {}) {
+    const choicesWere = fork.hidden;
+    fork.hidden = !showChoicesFor(card, current);
     if (current) setOpen(current, false);
     current = card;
     if (card) setOpen(card, true);
     paintRoute();
     writeURL(card);
-    if (drawn) window.requestAnimationFrame(drawRails);
+    if (drawn || fork.hidden !== choicesWere) window.requestAnimationFrame(drawRails);
     if (card && scroll) card.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
     if (card && focus) toggleOf(card).focus({ preventScroll: true });
   }
 
   function toggle(card, opts) {
-    select(current === card ? null : card, opts);
+    if (isChoice(card)) choose(card);
+    else select(current === card ? null : card, opts);
   }
 
   function anchorOf(id) {
@@ -97,6 +148,17 @@
     if (Math.abs(p.x - q.x) < 1.5) return `M${p.x} ${p.y} L${q.x} ${q.y}`;
     const midY = (p.y + q.y) / 2;
     return `M${p.x} ${p.y} L${p.x} ${midY} L${q.x} ${midY} L${q.x} ${q.y}`;
+  }
+
+  // "out": down the junction's spine, then across to the card.
+  // "in": across from the card to the spine, then down to the next node.
+  function spinePath(a, b, dir) {
+    if (dir === "out") return `M${a.x} ${a.y + a.r} L${a.x} ${b.y} L${b.x} ${b.y}`;
+    return `M${a.x} ${a.y} L${b.x} ${a.y} L${b.x} ${b.y - b.r}`;
+  }
+
+  function raiseHot() {
+    svg.querySelectorAll("path.is-hot").forEach((p) => svg.appendChild(p));
   }
 
   function ensureDefs() {
@@ -149,8 +211,10 @@
       const aEl = anchorOf(edge.from);
       const bEl = anchorOf(edge.to);
       if (!aEl || !bEl) return;
+      if (edge.choicesClosed && !fork.hidden) return;
+      if (aEl.closest("[hidden]") || bEl.closest("[hidden]")) return;
       const p = document.createElementNS(NS, "path");
-      p.setAttribute("d", elbow(pt(aEl), pt(bEl)));
+      p.setAttribute("d", edge.spine ? spinePath(pt(aEl), pt(bEl), edge.spine) : elbow(pt(aEl), pt(bEl)));
       p.dataset.edge = String(i);
       p.style.setProperty("--i", String(i));
       if (edge.dashed) p.classList.add("is-dashed");
@@ -162,6 +226,7 @@
         p.style.strokeDashoffset = "0";
       }
     });
+    raiseHot();
   }
 
   function paintRails(reached) {
@@ -170,6 +235,7 @@
       if (!edge) return;
       p.classList.toggle("is-hot", edgeIsHot(edge, reached));
     });
+    raiseHot();
   }
 
   cards.forEach((card) => {
@@ -198,17 +264,36 @@
 
   function openFromLocation({ scroll = false } = {}) {
     const linked = cardFromLocation();
+    if (linked && isChoice(linked)) {
+      chooseAndShow(linked);
+      return;
+    }
     if (linked === current) return;
     select(linked, { scroll: !!linked && scroll, focus: false });
   }
 
   window.addEventListener("hashchange", () => openFromLocation({ scroll: true }));
 
+  // site.js turns in-page links into a plain scroll, so the "Pick one"
+  // links open their choice here.
+  board.querySelectorAll('.step-card__more a[href^="#"]').forEach((link) => {
+    const card = cards.find((c) => `#${c.id}` === link.getAttribute("href"));
+    if (card && isChoice(card)) link.addEventListener("click", () => chooseAndShow(card));
+  });
+
+  modal.querySelector(".choice-modal__close").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+  modal.addEventListener("close", () => {
+    if (current) toggleOf(current).focus({ preventScroll: true });
+  });
+
   document.addEventListener(
     "keydown",
     (e) => {
       if (e.key !== "Escape") return;
-      if (!current) return;
+      if (modal.open || !current) return;
       e.stopPropagation();
       const closed = current;
       select(null);
