@@ -559,6 +559,24 @@
   padding: 0.4rem 0 0;
 }
 
+.step-card__link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--ramp-mid);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.step-card__link::after {
+  content: " \2192";
+}
+
+.step-card__link:hover,
+.step-card__link:focus-visible {
+  color: var(--ink);
+}
+
 .step-card--static .display {
   margin-top: 0.25rem;
   font-size: clamp(1.3rem, 2.6vw, 1.75rem);
