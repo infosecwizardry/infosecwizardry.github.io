@@ -115,8 +115,120 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "One project, written up. Something a hiring manager can read in five minutes.",
       why: "Proof of work. Certs without a writeup do not travel.",
-      next: [],
+      next: ["specialty"],
       links: []
+    },
+    {
+      id: "specialty",
+      title: "Pick a specialty",
+      stage: "specialty",
+      x: 1500,
+      y: 220,
+      kinds: ["cert"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "One topic that makes you better at SOC work. Seven to choose from.",
+      why: "Tier 1 candidates look alike on paper. One specialty, learned hands-on, gives you more to say in the interview and more to do on shift.",
+      next: ["topic-pentest", "topic-cloud", "topic-malware", "topic-forensics", "topic-detection", "topic-hunting", "topic-ai"],
+      links: []
+    },
+    {
+      id: "topic-pentest",
+      title: "Penetration testing",
+      stage: "specialty",
+      x: 1800,
+      y: 40,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Learn the attacks you will catch in logs. TCM PJPT, TryHackMe PT1, TCM PNPT, HTB CPTS, OffSec OSCP.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "OffSec OSCP", href: "https://www.offsec.com/courses/pen-200/" }]
+    },
+    {
+      id: "topic-cloud",
+      title: "Cloud security",
+      stage: "specialty",
+      x: 1800,
+      y: 150,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Read cloud logs and investigate attacks in Azure, Microsoft 365, and AWS. Microsoft SC-200, AWS Security Specialty.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "Microsoft SC-200", href: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" }]
+    },
+    {
+      id: "topic-malware",
+      title: "Malware analysis",
+      stage: "specialty",
+      x: 1800,
+      y: 260,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Take a suspicious file apart instead of escalating it. TCM PMRP, plus courses.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "TCM PMRP", href: "https://certifications.tcm-sec.com/pmrp/" }]
+    },
+    {
+      id: "topic-forensics",
+      title: "Forensics",
+      stage: "specialty",
+      x: 1800,
+      y: 370,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Work out what happened on a machine after the alert. 13Cubed, INE eCDFP, CyberDefenders CCDL2.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "13Cubed training", href: "https://training.13cubed.com/" }]
+    },
+    {
+      id: "topic-detection",
+      title: "Detection engineering",
+      stage: "specialty",
+      x: 1800,
+      y: 480,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Write, test, and tune the rules that fire alerts. Splunk Cybersecurity Defense Engineer, Centri CDEA, HTB CDEP.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "Splunk Certified Cybersecurity Defense Engineer", href: "https://www.splunk.com/en_us/training/certification-track/splunk-certified-cybersecurity-defense-engineer.html" }]
+    },
+    {
+      id: "topic-hunting",
+      title: "Threat hunting",
+      stage: "specialty",
+      x: 1800,
+      y: 590,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Go looking for attackers your alerts missed. TCM PSAP, OffSec OSTH, INE eCTHP.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "TCM PSAP", href: "https://certifications.tcm-sec.com/psap/" }]
+    },
+    {
+      id: "topic-ai",
+      title: "AI security",
+      stage: "specialty",
+      x: 1800,
+      y: 700,
+      kinds: ["cert"],
+      tracks: ["soc"],
+      level: "intermediate",
+      briefing: "Recognize attacks on AI apps. TryHackMe AI1, HTB COAE, OffSec OSAI.",
+      why: "One of the specialty topics after Projects.",
+      next: [],
+      links: [{ label: "TryHackMe AI1", href: "https://tryhackme.com/aisecurity" }]
     }
   ],
   edges: [
@@ -129,13 +241,26 @@ window.ROADMAP = {
     { from: "practical-cert", to: "htb-cdsa" },
     { from: "practical-cert", to: "thm-sal1" },
     { from: "htb-cdsa", to: "projects" },
-    { from: "thm-sal1", to: "projects" }
+    { from: "thm-sal1", to: "projects" },
+    { from: "projects", to: "specialty" },
+    { from: "specialty", to: "topic-pentest" },
+    { from: "specialty", to: "topic-cloud" },
+    { from: "specialty", to: "topic-malware" },
+    { from: "specialty", to: "topic-forensics" },
+    { from: "specialty", to: "topic-detection" },
+    { from: "specialty", to: "topic-hunting" },
+    { from: "specialty", to: "topic-ai" }
   ],
   labels: [
     {
       id: "choose-practical",
       text: "Choose one",
       between: ["ccd-l1", "btl1", "htb-cdsa", "thm-sal1"]
+    },
+    {
+      id: "choose-specialty",
+      text: "Pick a topic",
+      between: ["topic-pentest", "topic-cloud", "topic-malware", "topic-forensics", "topic-detection", "topic-hunting", "topic-ai"]
     }
   ],
   timeline: {

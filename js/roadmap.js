@@ -1,12 +1,13 @@
 // Exclusive accordion, hash, clickable plates/nodes, and a rail that
-// lights from Start to the open step. The practical-cert choices stay
-// hidden until the path reaches step 3 (Practical certification), and
-// each choice opens its details in a centered pop-up.
+// lights from Start to the open step. Each set of choices (the practical
+// certs, the specialty topics) stays hidden until the path reaches the step
+// that opens it, and each choice opens its details in a centered pop-up.
 (() => {
   const board = document.querySelector(".path-board");
   const svg = document.querySelector("[data-lines]");
-  const fork = document.querySelector(".path__step--fork");
+  const forks = [...document.querySelectorAll(".path__step--fork")];
   const modal = document.querySelector(".choice-modal");
+  const modalStage = modal.querySelector(".step-card__stage");
   const modalTitle = document.getElementById("choice-modal-title");
   const modalBody = modal.querySelector(".choice-modal__body");
   const steps = [...document.querySelectorAll(".path__step[data-index]")];
@@ -21,22 +22,37 @@
     { from: "n0", to: "n1", upto: 1 },
     { from: "n1", to: "n2", upto: 2 },
     { from: "n2", to: "n3", upto: 3 },
-    { from: "n2", to: "n4", upto: 4, choicesClosed: true },
+    { from: "n2", to: "n4", upto: 4, skips: "practical-cert" },
     // Choices hang off one spine: down from the junction, then across to each card.
-    { from: "n3", to: "ccd-l1", upto: 3, branch: "ccd-l1", spine: "out" },
-    { from: "n3", to: "btl1", upto: 3, branch: "btl1", spine: "out" },
-    { from: "n3", to: "htb-cdsa", upto: 3, branch: "htb-cdsa", spine: "out" },
-    { from: "n3", to: "thm-sal1", upto: 3, branch: "thm-sal1", spine: "out" },
-    { from: "ccd-l1", to: "n4", upto: 4, branch: "ccd-l1", spine: "in" },
-    { from: "btl1", to: "n4", upto: 4, branch: "btl1", spine: "in" },
-    { from: "htb-cdsa", to: "n4", upto: 4, branch: "htb-cdsa", spine: "in" },
-    { from: "thm-sal1", to: "n4", upto: 4, branch: "thm-sal1", spine: "in" },
-    { from: "n4", to: "nsoon", dashed: true }
+    { from: "n3", to: "ccd-l1", upto: 3, at: 3, branch: "ccd-l1", spine: "out" },
+    { from: "n3", to: "btl1", upto: 3, at: 3, branch: "btl1", spine: "out" },
+    { from: "n3", to: "htb-cdsa", upto: 3, at: 3, branch: "htb-cdsa", spine: "out" },
+    { from: "n3", to: "thm-sal1", upto: 3, at: 3, branch: "thm-sal1", spine: "out" },
+    { from: "ccd-l1", to: "n4", upto: 4, at: 3, branch: "ccd-l1", spine: "in" },
+    { from: "btl1", to: "n4", upto: 4, at: 3, branch: "btl1", spine: "in" },
+    { from: "htb-cdsa", to: "n4", upto: 4, at: 3, branch: "htb-cdsa", spine: "in" },
+    { from: "thm-sal1", to: "n4", upto: 4, at: 3, branch: "thm-sal1", spine: "in" },
+    { from: "n4", to: "n5", upto: 5 },
+    { from: "n5", to: "nsoon", dashed: true, skips: "specialty" },
+    // Topics are side roads: the dashed line runs on to "soon" under them.
+    { from: "n6", to: "nsoon", dashed: true },
+    { from: "n5", to: "n6", upto: 6 },
+    ...[
+      "topic-pentest",
+      "topic-cloud",
+      "topic-malware",
+      "topic-forensics",
+      "topic-detection",
+      "topic-hunting",
+      "topic-ai"
+    ].map((id) => ({ from: "n6", to: id, upto: 6, at: 6, branch: id, spine: "out" }))
   ];
 
   const toggleOf = (card) => card.querySelector(".step-card__toggle");
   const panelOf = (card) => document.getElementById(toggleOf(card).getAttribute("aria-controls"));
-  const isChoice = (card) => fork.contains(card);
+  const isChoice = (card) => !!card.closest(".path__step--fork");
+  const indexOf = (card) => Number(card.closest(".path__step").dataset.index);
+  const forkAfter = (id) => forks.find((f) => f.dataset.parent === id);
 
   function setOpen(card, open) {
     card.classList.toggle("is-selected", open);
@@ -50,14 +66,14 @@
   // A choice stays a same-size tile on the path; its summary, cost and
   // details are copied into the pop-up, so the row never stretches.
   function showChoice(card) {
+    modalStage.textContent = card.querySelector(".step-card__stage").textContent;
     modalTitle.textContent = card.querySelector(".display").textContent;
-    const more = card.querySelector(".step-card__more").cloneNode(true);
-    more.hidden = false;
-    modalBody.replaceChildren(
-      card.querySelector(".step-card__sum").cloneNode(true),
-      card.querySelector(".step-card__cost").cloneNode(true),
-      more
-    );
+    const parts = [".step-card__sum", ".step-card__cost", ".step-card__more"]
+      .map((sel) => card.querySelector(sel))
+      .filter(Boolean)
+      .map((el) => el.cloneNode(true));
+    parts[parts.length - 1].hidden = false;
+    modalBody.replaceChildren(...parts);
     if (!modal.open) modal.showModal();
   }
 
@@ -73,7 +89,7 @@
   }
 
   function paintRoute() {
-    const reached = current ? Number(current.closest(".path__step").dataset.index) : -1;
+    const reached = current ? indexOf(current) : -1;
     steps.forEach((step) => {
       const i = Number(step.dataset.index);
       step.classList.toggle("is-reached", i < reached);
@@ -92,24 +108,28 @@
     history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
-  // Choices show from Practical certification on. Closing a choice or Projects
-  // keeps them, so nothing vanishes under the pointer; closing Practical
-  // certification itself, or going back to an earlier step, hides them.
-  function showChoicesFor(card, closing) {
-    if (card) return Number(card.closest(".path__step").dataset.index) >= 2;
-    if (closing && closing.id === "practical-cert") return false;
-    return !fork.hidden;
+  // A set of choices shows from the step that opens it on. Closing a choice
+  // or a later step keeps them, so nothing vanishes under the pointer;
+  // closing the opening step itself, or going back before it, hides them.
+  function forkShownFor(f, card, closing) {
+    const parent = document.getElementById(f.dataset.parent);
+    if (card) return indexOf(card) >= indexOf(parent);
+    if (closing === parent) return false;
+    return !f.hidden;
   }
 
   function select(card, { scroll = false, focus = false } = {}) {
-    const choicesWere = fork.hidden;
-    fork.hidden = !showChoicesFor(card, current);
+    const forksWere = forks.map((f) => f.hidden);
+    forks.forEach((f) => {
+      f.hidden = !forkShownFor(f, card, current);
+    });
+    const forksChanged = forks.some((f, i) => f.hidden !== forksWere[i]);
     if (current) setOpen(current, false);
     current = card;
     if (card) setOpen(card, true);
     paintRoute();
     writeURL(card);
-    if (drawn || fork.hidden !== choicesWere) window.requestAnimationFrame(drawRails);
+    if (drawn || forksChanged) window.requestAnimationFrame(drawRails);
     if (card && scroll) card.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
     if (card && focus) toggleOf(card).focus({ preventScroll: true });
   }
@@ -188,8 +208,8 @@
   function edgeIsHot(edge, reached) {
     if (reached < 0 || edge.dashed) return false;
     if (edge.branch) {
-      if (reached > 3) return true;
-      if (reached === 3 && edge.upto === 3) return current && current.id === edge.branch;
+      if (reached > edge.at) return true;
+      if (reached === edge.at && edge.upto === edge.at) return current && current.id === edge.branch;
       return false;
     }
     return reached >= edge.upto;
@@ -205,13 +225,13 @@
 
     svg.querySelectorAll("path[data-edge]").forEach((p) => p.remove());
 
-    const reached = current ? Number(current.closest(".path__step").dataset.index) : -1;
+    const reached = current ? indexOf(current) : -1;
 
     EDGES.forEach((edge, i) => {
       const aEl = anchorOf(edge.from);
       const bEl = anchorOf(edge.to);
       if (!aEl || !bEl) return;
-      if (edge.choicesClosed && !fork.hidden) return;
+      if (edge.skips && !forkAfter(edge.skips).hidden) return;
       if (aEl.closest("[hidden]") || bEl.closest("[hidden]")) return;
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", edge.spine ? spinePath(pt(aEl), pt(bEl), edge.spine) : elbow(pt(aEl), pt(bEl)));

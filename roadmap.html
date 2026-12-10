@@ -6,7 +6,7 @@
     <title>Roadmap | InfoSec Wizard</title>
     <meta
       name="description"
-      content="The InfoSec Wizard roadmap. Start, Security+, a practical cert, then a project."
+      content="The InfoSec Wizard roadmap. Start, Security+, a practical cert, a project, then a specialty."
     />
     <link rel="canonical" href="./roadmap.html" />
     <meta name="theme-color" content="#0a0a0a" />
@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css?v=23" />
-    <link rel="stylesheet" href="css/roadmap.css?v=26" />
+    <link rel="stylesheet" href="css/roadmap.css?v=30" />
   </head>
   <body class="roadmap-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,7 @@
         <div class="wrap roadmap-hero__inner">
           <div class="roadmap-hero__copy">
             <h1 class="display">Find your step. Take the next one.</h1>
-            <p class="lead">Start, Security+, a practical cert, then a project. Open a step for what it covers and how long it takes.</p>
+            <p class="lead">Start, Security+, a practical cert, a project, then a specialty. Open a step for what it covers and how long it takes.</p>
           </div>
           <a class="hero-schematic" href="#start" aria-label="Open Start on the path">
             <svg viewBox="0 0 88 176" aria-hidden="true">
@@ -204,7 +204,7 @@
                 </article>
               </li>
 
-              <li class="path__step path__step--fork" data-index="3" hidden>
+              <li class="path__step path__step--fork" data-index="3" data-parent="practical-cert" hidden>
                 <span class="path__node" data-anchor="n3" aria-hidden="true"></span>
                 <p class="fork__label">Choose one</p>
                 <article class="step-card" id="ccd-l1" data-anchor="ccd-l1" data-stage="choose">
@@ -335,6 +335,489 @@
                 </article>
               </li>
 
+              <li class="path__step path__step--trunk" data-index="5">
+                <button class="path__node" type="button" data-anchor="n5" data-goto="specialty" aria-label="Open Pick a specialty">5</button>
+                <article class="step-card" id="specialty" data-stage="specialty">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-expanded="false" aria-controls="more-specialty">
+                      <span class="display">Pick a specialty</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">One topic that makes you better at SOC work. Open this step to see seven.</p>
+                  <div class="step-card__more" id="more-specialty" hidden>
+                    <dl>
+                      <dt>Why</dt>
+                      <dd>Tier 1 candidates look alike on paper. One specialty, learned hands-on, gives you more to say in the interview and more to do on shift.</dd>
+                      <dt>Topics</dt>
+                      <dd>
+                        <ul>
+                          <li><a href="#topic-pentest">Penetration testing</a></li>
+                          <li><a href="#topic-cloud">Cloud security</a></li>
+                          <li><a href="#topic-malware">Malware analysis</a></li>
+                          <li><a href="#topic-forensics">Forensics</a></li>
+                          <li><a href="#topic-detection">Detection engineering</a></li>
+                          <li><a href="#topic-hunting">Threat hunting</a></li>
+                          <li><a href="#topic-ai">AI security</a></li>
+                        </ul>
+                      </dd>
+                      <dt>Labels</dt>
+                      <dd>Often or Sometimes in job posts: how often US job posts named the cert in December 2026 (Dice, Indeed, ClearanceJobs). Builds the skill: rarely named in posts, but teaches the work.</dd>
+                    </dl>
+                  </div>
+                </article>
+              </li>
+
+              <li class="path__step path__step--fork path__step--topics" data-index="6" data-parent="specialty" hidden>
+                <span class="path__node" data-anchor="n6" aria-hidden="true"></span>
+                <p class="fork__label">Pick a topic</p>
+                <article class="step-card" id="topic-pentest" data-anchor="topic-pentest" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Penetration testing</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Learn the attacks you will catch in logs, especially against Active Directory.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>An analyst who has run the attack knows what it leaves behind: the logons, the tools, the order of steps.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://certifications.tcm-sec.com/pjpt/" target="_blank" rel="noopener">TCM PJPT</a><span class="row__price">$249</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With training, 1 free retake.</span> 2 days attacking an Active Directory network, then 2 days for the report. Entry level.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/certification/junior-penetration-tester" target="_blank" rel="noopener">TryHackMe PT1</a><span class="row__price">$349</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">Exam, 1 free retake.</span> 48 hours across web, network, and Active Directory, plus a report.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://certifications.tcm-sec.com/pnpt/" target="_blank" rel="noopener">TCM PNPT</a><span class="row__price">$499</span></div>
+                            <span class="demand" data-demand="sometimes">Sometimes in job posts</span>
+                            <p class="row__note"><span class="row__qual">With training, 1 free retake.</span> 5 days testing, 2 days for the report, then a live debrief. Take PJPT first.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist" target="_blank" rel="noopener">HTB CPTS</a><span class="row__price">$210</span></div>
+                            <span class="demand" data-demand="sometimes">Sometimes in job posts</span>
+                            <p class="row__note"><span class="row__qual">Exam, 2 attempts.</span> 10 days of testing plus a professional report. You must finish the 28-module Penetration Tester path first.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.offsec.com/courses/pen-200/" target="_blank" rel="noopener">OffSec OSCP</a><span class="row__price">$1,499</span></div>
+                            <span class="demand" data-demand="often">Often in job posts</span>
+                            <p class="row__note"><span class="row__qual">90 days of course and labs, 1 exam attempt (list $1,749).</span> Significantly harder than the others, but the biggest boost and the best-known pentest cert.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/jrpenetrationtester" target="_blank" rel="noopener">TryHackMe Jr Penetration Tester path</a><span class="row__tag">Premium</span></div>
+                            <p class="row__note">Leads into PT1.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/path/preview/penetration-tester" target="_blank" rel="noopener">HTB Academy Penetration Tester path</a><span class="row__tag">Silver or Student</span></div>
+                            <p class="row__note">Required for CPTS.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. Confirm prices at checkout.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-cloud" data-anchor="topic-cloud" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Cloud security</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Read cloud logs and investigate attacks in Azure, Microsoft 365, and AWS.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>Sign-ins, consents, and API calls in the cloud leave different evidence than a laptop does. Most companies now have alerts from Entra ID, Microsoft 365, or AWS in the queue.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" target="_blank" rel="noopener">Microsoft SC-200</a><span class="row__price">$165</span></div>
+                            <span class="demand" data-demand="often">Often in job posts</span>
+                            <p class="row__note"><span class="row__qual">Free training on Microsoft Learn.</span> The SOC analyst exam: investigate Defender for Cloud alerts, compromised Entra ID accounts, Microsoft 365 audit logs, and Azure activity logs in Sentinel. Multiple choice.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener">AWS Certified Security Specialty</a><span class="row__price">$300</span></div>
+                            <span class="demand" data-demand="often">Often in job posts</span>
+                            <p class="row__note"><span class="row__qual">A later goal.</span> Multiple choice. About 30% is detection and incident response (CloudTrail, GuardDuty, log searches); the rest is building and hardening. AWS aims it at 3 to 5 years of experience.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/soclevel2" target="_blank" rel="noopener">TryHackMe SOC Level 2</a><span class="row__tag">MAX</span></div>
+                            <p class="row__note">Modules on monitoring Microsoft 365, Entra ID, and AWS logins and services.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/azuresecurity" target="_blank" rel="noopener">TryHackMe Defending Azure path</a><span class="row__tag">MAX</span></div>
+                            <p class="row__note">Sentinel, KQL, and Defender XDR, 19 labs.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://cyberdefenders.org/blueteam-ctf-challenges/" target="_blank" rel="noopener">CyberDefenders cloud forensics labs</a><span class="row__tag">Pro, $25 a month</span></div>
+                            <p class="row__note">AWS and Azure investigations from CloudTrail and sign-in logs.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://app.hackthebox.com/sherlocks" target="_blank" rel="noopener">HTB Sherlocks</a><span class="row__tag">HTB Labs</span></div>
+                            <p class="row__note">Cloud investigations such as Nubilum, built on CloudTrail logs.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-azure-defender/" target="_blank" rel="noopener">Microsoft Learn: Defender for Cloud and Sentinel paths</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">The SC-200 training.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://learn.datadoghq.com/courses/cloud-siem-detect-investigate-threats" target="_blank" rel="noopener">Datadog: Detect and Investigate Threats with Cloud SIEM</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">1 hour, with a sandbox AWS lab.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.invictus-ir.com/academy/plans" target="_blank" rel="noopener">Invictus IR cloud incident response labs</a><span class="row__tag">$55 a month</span></div>
+                            <p class="row__note">Microsoft 365, Azure, and AWS investigations.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.sans.org/posters/enterprise-cloud-forensics-incident-response-poster" target="_blank" rel="noopener">SANS cloud forensics poster</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">Which log answers which question in AWS, Azure, and Google Cloud.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. Only certs that teach reading and investigating cloud logs are listed here.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-malware" data-anchor="topic-malware" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Malware analysis</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Take a suspicious file apart instead of escalating it, then write rules to catch it.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>You can say what a file does, what it touched, and how to find it on other machines, without waiting on someone else.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://certifications.tcm-sec.com/pmrp/" target="_blank" rel="noopener">TCM PMRP</a><span class="row__price">$499</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With an 11-hour course, 1 free retake.</span> 5 days analyzing real samples, then 2 days for a report with detection rules. TCM calls it very difficult for beginners.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/course/preview/introduction-to-malware-analysis" target="_blank" rel="noopener">HTB Academy malware modules</a><span class="row__tag">Silver</span></div>
+                            <p class="row__note">Introduction to Malware Analysis is part of the SOC Analyst path.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/module/malware-analysis" target="_blank" rel="noopener">TryHackMe Malware Analysis module</a><span class="row__tag">Mostly Premium</span></div>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://courses.0ffset.net/" target="_blank" rel="noopener">Zero2Automated</a><span class="row__tag">&pound;149.99</span></div>
+                            <p class="row__note">A well-respected course. No cert.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://xtraining.kaspersky.com/" target="_blank" rel="noopener">Kaspersky xTraining</a><span class="row__tag">From $690</span></div>
+                            <p class="row__note">Online reverse engineering courses, up to $2,025 for Advanced Malware Analysis Techniques. Training is exempt from the 2024 US ban on Kaspersky software.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://nostarch.com/malware" target="_blank" rel="noopener">Practical Malware Analysis</a><span class="row__tag">Book</span></div>
+                            <p class="row__note">From No Starch. Pair it with Mandiant's free <a href="https://github.com/mandiant/flare-vm" target="_blank" rel="noopener">FLARE-VM</a> lab setup.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. No affordable malware cert showed up in job posts.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-forensics" data-anchor="topic-forensics" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Forensics</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Work out what happened on a machine after the alert: what ran, when, and what it touched.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>Alerts tell you something happened. Forensics tells you the full story, which is what the incident report needs.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://training.13cubed.com/" target="_blank" rel="noopener">13Cubed Investigating Windows Endpoints</a><span class="row__price">$795</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">A year of access.</span> 3 disk images and a graded assessment (multiple choice plus hands-on). The credential never expires. Add the Windows memory course for $1,395 together.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://ine.com/security/certifications/ecdfp-certification" target="_blank" rel="noopener">INE eCDFP</a><span class="row__price">About $450</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">At resellers; INE shows the price at checkout.</span> A hands-on forensics engagement, 1 free retake.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://cyberdefenders.org/blueteam-training/courses/certified-cyberdefender" target="_blank" rel="noopener">CyberDefenders CCDL2</a><span class="row__price">$1,700</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With training, labs, 2 attempts.</span> A 48-hour practical across network, disk, and memory forensics. The next step after CCDL1.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://cyberdefenders.org/blueteam-ctf-challenges/" target="_blank" rel="noopener">CyberDefenders labs</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">Free tier with 10 lab hours a month.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://tcm-sec.com/academy/" target="_blank" rel="noopener">TCM Windows forensics courses</a><span class="row__tag">$29.99 a month</span></div>
+                            <p class="row__note">About 12 hours, in the TCM Academy membership.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. Confirm prices at checkout.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-detection" data-anchor="topic-detection" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Detection engineering</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Write, test, and tune the rules that fire alerts, instead of only answering them.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>Fewer false positives and fewer missed attacks. An analyst who can fix a noisy rule saves the whole team time.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://www.splunk.com/en_us/training/certification-track/splunk-certified-cybersecurity-defense-engineer.html" target="_blank" rel="noopener">Splunk Certified Cybersecurity Defense Engineer</a><span class="row__price">$130</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">Per attempt.</span> 60 multiple-choice questions in 75 minutes. 40% is detection engineering: creating and tuning correlation searches, risk-based detections, and the detection lifecycle.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.centri.org/certifications/certified-detection-engineering-associate" target="_blank" rel="noopener">Centri CDEA</a><span class="row__price">&pound;399</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With 4 months of training and labs, 2 attempts.</span> A practical exam: write and test Sigma, YARA, and Zeek detections. Formerly sold as CJDE by Security Blue Team.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener">HTB CDEP</a><span class="row__price">Included</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With HTB's top annual plan.</span> A later goal: principal level. 10 days building and testing detections, plus a report. You must finish the 13-module Detection Engineer path first.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/soclevel2" target="_blank" rel="noopener">TryHackMe SOC Level 2</a><span class="row__tag">MAX</span></div>
+                            <p class="row__note">The Detection Engineering for SOC section. Write detection rules and Sigma, then test them in SigHunt and DetectMare.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tcm-sec.com/academy/detection-engineering-for-beginners/" target="_blank" rel="noopener">TCM Detection Engineering for Beginners</a><span class="row__tag">$29.99 a month</span></div>
+                            <p class="row__note">11 hours in the TCM Academy membership. Build a lab, simulate attacks, write and test detections as code.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.splunk.com/en_us/training/free-courses/overview.html" target="_blank" rel="noopener">Splunk: Introduction to Detection Engineering with Splunk</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">About 2.5 hours.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. Only certs about building detections are listed here.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-hunting" data-anchor="topic-hunting" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">Threat hunting</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Go looking for attackers your alerts missed, starting from a hypothesis.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>Alerts only catch what someone wrote a rule for. Hunting finds the rest, and each find becomes a new detection.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://certifications.tcm-sec.com/psap/" target="_blank" rel="noopener">TCM PSAP</a><span class="row__price">$499</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With 25+ hours of training, 1 free retake.</span> 72 hours to hunt and investigate an intrusion, then 48 hours for the report.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.offsec.com/courses/th-200/" target="_blank" rel="noopener">OffSec OSTH</a><span class="row__price">$1,499</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">90 days of course, 1 exam attempt (list $1,749).</span> An 8-hour proctored exam that includes a hunting sprint.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://ine.com/security/certifications/ecthp-certification" target="_blank" rel="noopener">INE eCTHP</a><span class="row__price">INE Premium</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">Needed; the voucher price shows at checkout.</span> A hands-on hunt across network and endpoint data.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <p class="sub-note">Already paying for TryHackMe or HTB? These cost nothing extra.</p>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/module/threat-hunting" target="_blank" rel="noopener">TryHackMe Threat Hunting module</a></div>
+                            <p class="row__note">Introduction, Foothold, Pivoting, and Endgame rooms.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/soclevel2" target="_blank" rel="noopener">TryHackMe SOC Level 2</a><span class="row__tag">MAX</span></div>
+                            <p class="row__note">Hunting rooms such as Hunt Me I and II, plus hunting with YARA.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/path/preview/soc-analyst" target="_blank" rel="noopener">HTB Academy SOC Analyst path</a><span class="row__tag">Silver</span></div>
+                            <p class="row__note">Introduction to Threat Hunting and Hunting With Elastic.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/" target="_blank" rel="noopener">HTB Academy hunting modules</a></div>
+                            <p class="row__note">Introduction to Threat Hunting, Threat Hunting with EDR, and hunting with SIEM, DNS, and IDS data.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://www.activecountermeasures.com/cyber-threat-hunting-training-course/" target="_blank" rel="noopener">Active Countermeasures threat hunting course</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">One day, with labs.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.splunk.com/en_us/training/free-courses/overview.html" target="_blank" rel="noopener">Splunk SOC Essentials: Introduction to Threat Hunting</a><span class="row__tag">Free</span></div>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://training.13cubed.com/" target="_blank" rel="noopener">13Cubed Architecting the Hunt</a><span class="row__tag">$295</span></div>
+                            <p class="row__note">About 2 hours plus a lab.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices and job-post counts, December 2026. Confirm prices at checkout.</dd>
+                    </dl>
+                  </div>
+                </article>
+                <article class="step-card" id="topic-ai" data-anchor="topic-ai" data-stage="topic">
+                  <p class="step-card__stage">Specialty</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-haspopup="dialog">
+                      <span class="display">AI security</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">Recognize attacks on AI apps: prompt injection, data leaks, and poisoned models.</p>
+                  <div class="step-card__more" hidden>
+                    <dl>
+                      <dt>Why it helps in a SOC</dt>
+                      <dd>Companies are putting AI apps and agents into production. Someone has to know what an attack on them looks like.</dd>
+                      <dt>Certs</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/aisecurity" target="_blank" rel="noopener">TryHackMe AI1</a><span class="row__price">About $399</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">1 free retake, priced in your local currency.</span> 13 hands-on scenarios in 48 hours, with graded mitigation plans. Entry level.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/path/preview/ai-red-teamer" target="_blank" rel="noopener">HTB COAE</a><span class="row__price">Included</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">With HTB's Silver Annual plan ($550 a year).</span> Finish the 12-module AI Red Teamer path first, then a 7-day practical plus a report. Expert level, offensive.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://www.offsec.com/courses/ai-300/" target="_blank" rel="noopener">OffSec OSAI</a><span class="row__price">$1,499</span></div>
+                            <span class="demand" data-demand="skill">Builds the skill</span>
+                            <p class="row__note"><span class="row__qual">90 days of course, 1 exam attempt (list $1,749).</span> A 24-hour proctored practical. Offensive; OffSec recommends OSCP-level skills first.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Free with a subscription</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://tryhackme.com/path/outline/aisecurity" target="_blank" rel="noopener">TryHackMe AI Security path</a><span class="row__tag">Premium</span></div>
+                            <p class="row__note">25 labs, about 19 hours. Prep for AI1.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://academy.hackthebox.com/path/preview/ai-red-teamer" target="_blank" rel="noopener">HTB AI Red Teamer path</a><span class="row__tag">Silver</span></div>
+                            <p class="row__note">Includes the AI Defense module.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Learn it</dt>
+                      <dd>
+                        <ul class="rows">
+                          <li>
+                            <div class="row__head"><a href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">2026 edition.</p>
+                          </li>
+                          <li>
+                            <div class="row__head"><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a><span class="row__tag">Free</span></div>
+                            <p class="row__note">An ATT&amp;CK-style map of attacks on AI.</p>
+                          </li>
+                        </ul>
+                      </dd>
+                      <dt>Checked</dt>
+                      <dd>Prices, December 2026. These certs all launched in 2026, so job posts have not caught up yet.</dd>
+                    </dl>
+                  </div>
+                </article>
+              </li>
+
               <li class="path__step path__step--soon">
                 <span class="path__node" data-anchor="nsoon" aria-hidden="true"></span>
                 <div class="step-card step-card--soon">
@@ -360,7 +843,7 @@
 
       <noscript>
         <div class="wrap">
-          <p>The path, in order: Start, Security+, Practical certification, then choose one of Certified CyberDefenders Level 1, Blue Team Level 1, HTB Certified Defensive Security Analyst, or TryHackMe Security Analyst Level 1, then Projects.</p>
+          <p>The path, in order: Start, Security+, Practical certification, then choose one of Certified CyberDefenders Level 1, Blue Team Level 1, HTB Certified Defensive Security Analyst, or TryHackMe Security Analyst Level 1, then Projects, then a specialty: penetration testing, cloud security, malware analysis, forensics, detection engineering, threat hunting, or AI security.</p>
         </div>
       </noscript>
     </main>
@@ -382,6 +865,6 @@
     </footer>
 
     <script src="js/site.js?v=9" defer></script>
-    <script src="js/roadmap.js?v=19" defer></script>
+    <script src="js/roadmap.js?v=20" defer></script>
   </body>
 </html>
