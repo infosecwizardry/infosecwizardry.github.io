@@ -1333,7 +1333,7 @@ span.operator__link:hover {
   }
 }
 
-/* Voices marquee (sample wall, replace copy before launch) */
+/* Voices marquee (real member quotes from the Discord, exact wording) */
 .voices {
   padding: 4rem 0 5rem;
   overflow: hidden;
@@ -1408,8 +1408,6 @@ span.operator__link:hover {
 .voice footer span {
   color: var(--mute);
   font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1503,6 +1501,10 @@ span.operator__link:hover {
   .voices__group {
     flex-wrap: nowrap;
     padding-bottom: 0;
+  }
+
+  .voices__group[aria-hidden="true"] {
+    display: none;
   }
 
   .voices .wrap {
