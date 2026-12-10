@@ -115,7 +115,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "One project, written up. Something a hiring manager can read in five minutes.",
       why: "Proof of work. Certs without a writeup do not travel.",
-      next: ["specialty"],
+      next: ["specialty", "job-linkedin"],
       links: []
     },
     {
@@ -143,7 +143,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Learn the attacks you will catch in logs. TCM PJPT, TryHackMe PT1, TCM PNPT, HTB CPTS, OffSec OSCP.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "OffSec OSCP", href: "https://www.offsec.com/courses/pen-200/" }]
     },
     {
@@ -157,7 +157,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Read cloud logs and investigate attacks in Azure, Microsoft 365, and AWS. Microsoft SC-200, AWS Security Specialty.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "Microsoft SC-200", href: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" }]
     },
     {
@@ -171,7 +171,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Take a suspicious file apart instead of escalating it. TCM PMRP, plus courses.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "TCM PMRP", href: "https://certifications.tcm-sec.com/pmrp/" }]
     },
     {
@@ -185,7 +185,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Work out what happened on a machine after the alert. 13Cubed, INE eCDFP, CyberDefenders CCDL2.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "13Cubed training", href: "https://training.13cubed.com/" }]
     },
     {
@@ -199,7 +199,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Write, test, and tune the rules that fire alerts. Splunk Cybersecurity Defense Engineer, Centri CDEA, HTB CDEP.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "Splunk Certified Cybersecurity Defense Engineer", href: "https://www.splunk.com/en_us/training/certification-track/splunk-certified-cybersecurity-defense-engineer.html" }]
     },
     {
@@ -213,7 +213,7 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Go looking for attackers your alerts missed. TCM PSAP, OffSec OSTH, INE eCTHP.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "TCM PSAP", href: "https://certifications.tcm-sec.com/psap/" }]
     },
     {
@@ -227,8 +227,92 @@ window.ROADMAP = {
       level: "intermediate",
       briefing: "Recognize attacks on AI apps. TryHackMe AI1, HTB COAE, OffSec OSAI.",
       why: "One of the specialty topics after Projects.",
-      next: [],
+      next: ["advanced-project"],
       links: [{ label: "TryHackMe AI1", href: "https://tryhackme.com/aisecurity" }]
+    },
+    {
+      id: "advanced-project",
+      title: "Advanced project",
+      stage: "break-in",
+      x: 2100,
+      y: 220,
+      kinds: ["project"],
+      tracks: [],
+      level: "advanced",
+      briefing: "A second project that builds on your first and uses your specialty. Written up so a reader can see how you have grown.",
+      why: "Your first project proved you can do the work. This one proves you are getting better.",
+      next: ["grind"],
+      links: []
+    },
+    {
+      id: "grind",
+      title: "Continue the grind",
+      stage: "keep-going",
+      x: 2400,
+      y: 220,
+      kinds: ["skill"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "Keep working on projects. Keep adding certifications or course material to round you out as a practitioner. And keep looking for a job.",
+      why: "Keep working on projects. Keep adding certifications or course material to round you out as a practitioner. And keep looking for a job.",
+      next: ["first-job"],
+      links: []
+    },
+    {
+      id: "job-linkedin",
+      title: "Set up your LinkedIn profile",
+      stage: "job-hunt",
+      x: 1220,
+      y: 520,
+      kinds: ["job"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "A clear headline and about section. Add each cert and project as you finish it.",
+      why: "A clear headline and about section. Add each cert and project as you finish it.",
+      next: ["job-resume"],
+      links: []
+    },
+    {
+      id: "job-resume",
+      title: "Get your resume ready",
+      stage: "job-hunt",
+      x: 1600,
+      y: 520,
+      kinds: ["job"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "1 to 2 pages. Lead with your practical cert and your project writeup, with links.",
+      why: "1 to 2 pages. Lead with your practical cert and your project writeup, with links.",
+      next: ["job-apply"],
+      links: []
+    },
+    {
+      id: "job-apply",
+      title: "Start applying",
+      stage: "job-hunt",
+      x: 2000,
+      y: 520,
+      kinds: ["job"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "Apply while you keep building. Each new cert or project is a reason to update your resume and apply again.",
+      why: "Apply while you keep building. Each new cert or project is a reason to update your resume and apply again.",
+      next: ["first-job"],
+      links: []
+    },
+    {
+      id: "first-job",
+      title: "Land your first job",
+      stage: "goal",
+      x: 2700,
+      y: 220,
+      kinds: ["goal"],
+      tracks: [],
+      level: "intermediate",
+      briefing: "Where both tracks meet.",
+      why: "Where both tracks meet.",
+      next: [],
+      links: []
     }
   ],
   edges: [
@@ -249,7 +333,20 @@ window.ROADMAP = {
     { from: "specialty", to: "topic-forensics" },
     { from: "specialty", to: "topic-detection" },
     { from: "specialty", to: "topic-hunting" },
-    { from: "specialty", to: "topic-ai" }
+    { from: "specialty", to: "topic-ai" },
+    { from: "topic-pentest", to: "advanced-project" },
+    { from: "topic-cloud", to: "advanced-project" },
+    { from: "topic-malware", to: "advanced-project" },
+    { from: "topic-forensics", to: "advanced-project" },
+    { from: "topic-detection", to: "advanced-project" },
+    { from: "topic-hunting", to: "advanced-project" },
+    { from: "topic-ai", to: "advanced-project" },
+    { from: "advanced-project", to: "grind" },
+    { from: "projects", to: "job-linkedin" },
+    { from: "job-linkedin", to: "job-resume" },
+    { from: "job-resume", to: "job-apply" },
+    { from: "job-apply", to: "first-job" },
+    { from: "grind", to: "first-job" }
   ],
   labels: [
     {
@@ -279,6 +376,27 @@ window.ROADMAP = {
         startMonth: 3,
         endMonth: 6,
         nodeIds: ["practical-cert"]
+      },
+      {
+        id: "projects-time",
+        label: "1–2 months",
+        startMonth: 1,
+        endMonth: 2,
+        nodeIds: ["projects"]
+      },
+      {
+        id: "specialty-time",
+        label: "3–6 months",
+        startMonth: 3,
+        endMonth: 6,
+        nodeIds: ["specialty"]
+      },
+      {
+        id: "advanced-project-time",
+        label: "1–2 months",
+        startMonth: 1,
+        endMonth: 2,
+        nodeIds: ["advanced-project"]
       }
     ]
   }

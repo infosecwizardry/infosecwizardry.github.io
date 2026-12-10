@@ -6,7 +6,7 @@
     <title>Roadmap | InfoSec Wizard</title>
     <meta
       name="description"
-      content="The InfoSec Wizard roadmap. Start, Security+, a practical cert, a project, then a specialty."
+      content="The InfoSec Wizard roadmap. Start, Security+, a practical cert, a project, a specialty, then an advanced project. Start the job hunt at step 4."
     />
     <link rel="canonical" href="./roadmap.html" />
     <meta name="theme-color" content="#0a0a0a" />
@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css?v=23" />
-    <link rel="stylesheet" href="css/roadmap.css?v=30" />
+    <link rel="stylesheet" href="css/roadmap.css?v=36" />
   </head>
   <body class="roadmap-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,7 @@
         <div class="wrap roadmap-hero__inner">
           <div class="roadmap-hero__copy">
             <h1 class="display">Find your step. Take the next one.</h1>
-            <p class="lead">Start, Security+, a practical cert, a project, then a specialty. Open a step for what it covers and how long it takes.</p>
+            <p class="lead">Start, Security+, a practical cert, a project, a specialty, then an advanced project. Start the job hunt at step 4. Open a step for what it covers and how long it takes.</p>
           </div>
           <a class="hero-schematic" href="#start" aria-label="Open Start on the path">
             <svg viewBox="0 0 88 176" aria-hidden="true">
@@ -320,6 +320,7 @@
                     </button>
                   </h2>
                   <p class="step-card__sum">One project, written up. Something a hiring manager can read in five minutes.</p>
+                  <p class="step-card__time" style="--span: 0.33">1–2 months</p>
                   <div class="step-card__more" id="more-projects" hidden>
                     <dl>
                       <dt>Why</dt>
@@ -335,6 +336,8 @@
                 </article>
               </li>
 
+              <li class="path__split">
+                <ol class="path__lane path__lane--main" aria-label="Skills, from step 5 on">
               <li class="path__step path__step--trunk" data-index="5">
                 <button class="path__node" type="button" data-anchor="n5" data-goto="specialty" aria-label="Open Pick a specialty">5</button>
                 <article class="step-card" id="specialty" data-stage="specialty">
@@ -346,6 +349,7 @@
                     </button>
                   </h2>
                   <p class="step-card__sum">One topic that makes you better at SOC work. Open this step to see seven.</p>
+                  <p class="step-card__time" style="--span: 1">3–6 months</p>
                   <div class="step-card__more" id="more-specialty" hidden>
                     <dl>
                       <dt>Why</dt>
@@ -818,11 +822,86 @@
                 </article>
               </li>
 
-              <li class="path__step path__step--soon">
-                <span class="path__node" data-anchor="nsoon" aria-hidden="true"></span>
-                <div class="step-card step-card--soon">
-                  <p>Senior, lead, and specialist roles</p>
-                  <p class="display">Continue the grind <small>soon</small></p>
+              <li class="path__step path__step--trunk" data-index="7">
+                <button class="path__node" type="button" data-anchor="n7" data-goto="advanced-project" aria-label="Open Advanced project">6</button>
+                <article class="step-card" id="advanced-project" data-stage="advanced-project">
+                  <p class="step-card__stage">Projects</p>
+                  <h2>
+                    <button class="step-card__toggle" type="button" aria-expanded="false" aria-controls="more-advanced-project">
+                      <span class="display">Advanced project</span>
+                      <span class="step-card__icon" aria-hidden="true">+</span>
+                    </button>
+                  </h2>
+                  <p class="step-card__sum">A second project that builds on your first and uses your specialty. Written up so a reader can see how you have grown.</p>
+                  <p class="step-card__time" style="--span: 0.33">1–2 months</p>
+                  <div class="step-card__more" id="more-advanced-project" hidden>
+                    <dl>
+                      <dt>Why</dt>
+                      <dd>Your first project proved you can do the work. This one proves you are getting better. Same rule: something a hiring manager can read in five minutes.</dd>
+                      <dt>Show the growth</dt>
+                      <dd>
+                        <ul>
+                          <li>Build on your first project. Extend it, or go back and do it at a harder level.</li>
+                          <li>Use the skills from your specialty, not only the basics.</li>
+                          <li>Link the first project and say what you do differently now, and why.</li>
+                        </ul>
+                      </dd>
+                      <dt>Start with</dt>
+                      <dd>
+                        <ul>
+                          <li><a href="./portfolios.html">Member portfolios</a></li>
+                        </ul>
+                      </dd>
+                    </dl>
+                  </div>
+                </article>
+              </li>
+
+              <li class="path__step path__step--trunk path__step--grind">
+                <span class="path__node path__node--dot" data-anchor="ngrind" aria-hidden="true"></span>
+                <div class="step-card step-card--static">
+                  <p class="step-card__stage">Keep going</p>
+                  <p class="display">Continue the grind</p>
+                  <p class="step-card__sum">Keep working on projects. Keep adding certifications or course material to round you out as a practitioner. And keep looking for a job.</p>
+                </div>
+              </li>
+                </ol>
+
+                <div class="path__lane path__lane--jobs">
+                  <p class="lane__label">Job hunt <small>Start at step 4, alongside everything after it</small></p>
+                  <ol class="path__jobs" aria-label="Job hunt">
+                    <li class="path__step path__step--trunk path__step--job">
+                      <span class="path__node path__node--dot" data-anchor="j1" aria-hidden="true"></span>
+                      <div class="step-card step-card--static">
+                        <p class="step-card__stage">Job hunt</p>
+                        <p class="display">Set up your LinkedIn profile</p>
+                        <p class="step-card__sum">A clear headline and about section. Add each cert and project as you finish it.</p>
+                      </div>
+                    </li>
+                    <li class="path__step path__step--trunk path__step--job">
+                      <span class="path__node path__node--dot" data-anchor="j2" aria-hidden="true"></span>
+                      <div class="step-card step-card--static">
+                        <p class="step-card__stage">Job hunt</p>
+                        <p class="display">Get your resume ready</p>
+                        <p class="step-card__sum">1 to 2 pages. Lead with your practical cert and your project writeup, with links.</p>
+                      </div>
+                    </li>
+                    <li class="path__step path__step--trunk path__step--job">
+                      <span class="path__node path__node--dot" data-anchor="j3" aria-hidden="true"></span>
+                      <div class="step-card step-card--static">
+                        <p class="step-card__stage">Job hunt</p>
+                        <p class="display">Start applying</p>
+                        <p class="step-card__sum">Apply while you keep building. Each new cert or project is a reason to update your resume and apply again.</p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </li>
+
+              <li class="path__step path__step--trunk path__step--goal">
+                <span class="path__node path__node--goal" data-anchor="ngoal" aria-hidden="true">&#10003;</span>
+                <div class="step-card step-card--static step-card--goal">
+                  <p class="display">Land your first job</p>
                 </div>
               </li>
             </ol>
@@ -843,7 +922,7 @@
 
       <noscript>
         <div class="wrap">
-          <p>The path, in order: Start, Security+, Practical certification, then choose one of Certified CyberDefenders Level 1, Blue Team Level 1, HTB Certified Defensive Security Analyst, or TryHackMe Security Analyst Level 1, then Projects, then a specialty: penetration testing, cloud security, malware analysis, forensics, detection engineering, threat hunting, or AI security.</p>
+          <p>The path, in order: Start, Security+, Practical certification, then choose one of Certified CyberDefenders Level 1, Blue Team Level 1, HTB Certified Defensive Security Analyst, or TryHackMe Security Analyst Level 1, then Projects, then a specialty: penetration testing, cloud security, malware analysis, forensics, detection engineering, threat hunting, or AI security, then an Advanced project that builds on the first, then keep the grind going. From step 4, run the job hunt alongside: set up your LinkedIn profile, get your resume ready, and start applying. Both tracks end at landing your first job.</p>
         </div>
       </noscript>
     </main>
@@ -865,6 +944,6 @@
     </footer>
 
     <script src="js/site.js?v=9" defer></script>
-    <script src="js/roadmap.js?v=20" defer></script>
+    <script src="js/roadmap.js?v=22" defer></script>
   </body>
 </html>

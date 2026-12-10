@@ -6,6 +6,7 @@
   const board = document.querySelector(".path-board");
   const svg = document.querySelector("[data-lines]");
   const forks = [...document.querySelectorAll(".path__step--fork")];
+  const split = document.querySelector(".path__split");
   const modal = document.querySelector(".choice-modal");
   const modalStage = modal.querySelector(".step-card__stage");
   const modalTitle = document.getElementById("choice-modal-title");
@@ -18,6 +19,15 @@
   let drawn = false;
 
   const NS = "http://www.w3.org/2000/svg";
+  const TOPICS = [
+    "topic-pentest",
+    "topic-cloud",
+    "topic-malware",
+    "topic-forensics",
+    "topic-detection",
+    "topic-hunting",
+    "topic-ai"
+  ];
   const EDGES = [
     { from: "n0", to: "n1", upto: 1 },
     { from: "n1", to: "n2", upto: 2 },
@@ -33,19 +43,21 @@
     { from: "htb-cdsa", to: "n4", upto: 4, at: 3, branch: "htb-cdsa", spine: "in" },
     { from: "thm-sal1", to: "n4", upto: 4, at: 3, branch: "thm-sal1", spine: "in" },
     { from: "n4", to: "n5", upto: 5 },
-    { from: "n5", to: "nsoon", dashed: true, skips: "specialty" },
-    // Topics are side roads: the dashed line runs on to "soon" under them.
-    { from: "n6", to: "nsoon", dashed: true },
     { from: "n5", to: "n6", upto: 6 },
-    ...[
-      "topic-pentest",
-      "topic-cloud",
-      "topic-malware",
-      "topic-forensics",
-      "topic-detection",
-      "topic-hunting",
-      "topic-ai"
-    ].map((id) => ({ from: "n6", to: id, upto: 6, at: 6, branch: id, spine: "out" }))
+    { from: "n5", to: "n7", upto: 7, skips: "specialty" },
+    // Topics hang off the specialty junction and join again at the advanced project.
+    ...TOPICS.map((id) => ({ from: "n6", to: id, upto: 6, at: 6, branch: id, spine: "out" })),
+    ...TOPICS.map((id) => ({ from: id, to: "n7", upto: 7, at: 6, branch: id, spine: "in" })),
+    { from: "n7", to: "ngrind", upto: 99 },
+    // Job hunt: beside the skills lane from step 4 when the board is wide
+    // ("side"); after "Continue the grind" when it is not ("stacked").
+    // These lines never light: the lit route follows the open step.
+    { from: "n4", to: "j1", upto: 99, layout: "side" },
+    { from: "ngrind", to: "j1", upto: 99, layout: "stacked" },
+    { from: "j1", to: "j2", upto: 99 },
+    { from: "j2", to: "j3", upto: 99 },
+    { from: "j3", to: "ngoal", upto: 99, spine: "down" },
+    { from: "ngrind", to: "ngoal", upto: 99, layout: "side" }
   ];
 
   const toggleOf = (card) => card.querySelector(".step-card__toggle");
@@ -173,6 +185,12 @@
   // "out": down the junction's spine, then across to the card.
   // "in": across from the card to the spine, then down to the next node.
   function spinePath(a, b, dir) {
+    // "down": straight down the side column, then across into the node.
+    if (dir === "down") {
+      if (Math.abs(a.x - b.x) < 1.5) return elbow(a, b);
+      const side = a.x > b.x ? b.r : -b.r;
+      return `M${a.x} ${a.y + a.r} L${a.x} ${b.y} L${b.x + side} ${b.y}`;
+    }
     if (dir === "out") return `M${a.x} ${a.y + a.r} L${a.x} ${b.y} L${b.x} ${b.y}`;
     return `M${a.x} ${a.y} L${b.x} ${a.y} L${b.x} ${b.y - b.r}`;
   }
@@ -215,6 +233,10 @@
     return reached >= edge.upto;
   }
 
+  function laneLayout() {
+    return split && getComputedStyle(split).display === "grid" ? "side" : "stacked";
+  }
+
   function drawRails() {
     if (!svg || !board) return;
     ensureDefs();
@@ -232,6 +254,7 @@
       const bEl = anchorOf(edge.to);
       if (!aEl || !bEl) return;
       if (edge.skips && !forkAfter(edge.skips).hidden) return;
+      if (edge.layout && edge.layout !== laneLayout()) return;
       if (aEl.closest("[hidden]") || bEl.closest("[hidden]")) return;
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", edge.spine ? spinePath(pt(aEl), pt(bEl), edge.spine) : elbow(pt(aEl), pt(bEl)));
