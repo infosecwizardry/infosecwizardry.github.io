@@ -1,0 +1,859 @@
+/* Guides index and the resume guide. Tokens and shared components come from css/site.css. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hero, shared by both pages */
+.guides-hero {
+  padding: 8.5rem 0 3rem;
+  background: var(--hero);
+  color: var(--paper);
+}
+
+.guides-hero .kicker {
+  color: var(--fog);
+}
+
+.guides-hero .kicker a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.guides-hero .lead {
+  margin-top: 1.25rem;
+  max-width: 44rem;
+  color: var(--fog);
+}
+
+/* Guides index */
+.guides-list {
+  padding: 1rem 0 5rem;
+  background: var(--hero);
+  color: var(--paper);
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-card);
+  color: var(--paper);
+  transition:
+    border-color var(--duration) var(--ease-out),
+    translate var(--duration) var(--ease-out);
+}
+
+.guide-card__idx {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--mid);
+}
+
+.guide-card__kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+
+.guide-card__title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.guide-card__text {
+  color: var(--fog);
+}
+
+.guide-card__go {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 700;
+  color: var(--ramp-light);
+}
+
+.guide-card__go::after {
+  content: " \2192";
+}
+
+.guide-card:hover,
+.guide-card:focus-visible {
+  border-color: var(--accent);
+  translate: 0 -2px;
+}
+
+/* Resume guide: the HUD band */
+.hud-band {
+  --hud-line: var(--accent);
+  padding: 1rem 0 5rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0) 0 0 / 1.5rem 1.5rem,
+    var(--hero);
+  color: var(--paper);
+}
+
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--hair-strong);
+}
+
+.hud-bar__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hud-bar__meta,
+.paper__tag,
+.rs__label,
+.hud-index button,
+.hud-panel__bar,
+.tip__idx,
+.tip__body dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-bar__meta {
+  color: var(--fog);
+}
+
+.hud-bar__meta span {
+  margin: 0 0.4rem;
+  color: var(--accent);
+}
+
+.hud-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+}
+
+.hud-index button {
+  appearance: none;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-cta);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease-out),
+    border-color var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.hud-index button span {
+  margin-right: 0.35rem;
+  color: var(--accent);
+}
+
+.hud-index button:hover {
+  border-color: var(--accent);
+}
+
+.hud-index button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.hud-index button[aria-pressed="true"] span {
+  color: var(--ink);
+}
+
+.hud {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+}
+
+.hud__pages {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+}
+
+/* The example resume: paper on the HUD */
+.paper {
+  position: relative;
+  padding: 2.2rem 2rem 2rem;
+  border-radius: 0.35rem;
+  background: var(--snow);
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.paper::before {
+  top: -0.6rem;
+  left: -0.6rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.paper::after {
+  right: -0.6rem;
+  bottom: -0.6rem;
+  border-top: 0;
+  border-left: 0;
+}
+
+.paper__tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 0.62rem;
+}
+
+.paper__tag span {
+  color: var(--ramp-mid);
+}
+
+.paper b {
+  font-weight: 700;
+}
+
+.paper ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.r-name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.r-title {
+  font-weight: 700;
+  color: var(--ramp-mid);
+}
+
+.r-contact {
+  margin-top: 0.2rem;
+  color: var(--mid);
+  font-size: 0.92em;
+}
+
+.r-h {
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid rgb(17 17 17 / 0.25);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.r-row,
+.r-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.r-desc {
+  font-style: italic;
+  color: var(--mid);
+}
+
+.r-bullets + .r-row {
+  margin-top: 0.45rem;
+}
+
+.r-row + .r-bullets {
+  margin-bottom: 0.45rem;
+}
+
+.r-when {
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+.r-bullets li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.r-bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.2rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* One clickable resume section */
+.rs {
+  position: relative;
+  margin: 0 -0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.3rem;
+  transition: background var(--duration) var(--ease-out);
+}
+
+.rs + .rs {
+  margin-top: 0.35rem;
+}
+
+.rs__hit {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 1px dashed transparent;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.rs__label {
+  position: absolute;
+  top: -0.55rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.58rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.rs:hover .rs__hit,
+.rs__hit:focus-visible {
+  border-color: var(--ramp-mid);
+}
+
+.rs:hover .rs__label,
+.rs:has(.rs__hit:focus-visible) .rs__label {
+  opacity: 1;
+}
+
+.rs__hit:focus-visible {
+  outline: 2px solid var(--ramp-mid);
+  outline-offset: 2px;
+}
+
+.rs.is-active {
+  background: rgb(168 104 227 / 0.12);
+}
+
+.rs.is-active .rs__hit {
+  border: 2px solid var(--ramp-mid);
+}
+
+.rs.is-active .rs__label {
+  opacity: 1;
+  background: var(--ramp-mid);
+  color: var(--paper);
+}
+
+/* Connector from the chosen section to the panel (wide screens only) */
+.hud__link {
+  display: none;
+}
+
+/* The tips panel */
+.hud-panel {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.35rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: 0.6rem;
+  background: rgb(17 17 17 / 0.92);
+  color: var(--paper);
+  outline: none;
+}
+
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 0.6rem;
+}
+
+.hud-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom-right-radius: 0.6rem;
+}
+
+.hud-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--hair);
+  color: var(--fog);
+}
+
+.hud-panel__bar p::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.05em;
+}
+
+.hud-panel__close {
+  display: none;
+  appearance: none;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-cta);
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.tip {
+  padding-top: 1rem;
+}
+
+.tip + .tip {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--hair);
+}
+
+.hud.is-ready .tip + .tip {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.tip__idx {
+  color: var(--accent);
+}
+
+.tip__title {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.tip__kicker {
+  margin-top: 0.35rem;
+  color: var(--ramp-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tip__lead {
+  margin-top: 0.5rem;
+  color: var(--paper);
+}
+
+.tip__body {
+  margin: 1rem 0 0;
+}
+
+.tip__body dt {
+  margin-top: 0.9rem;
+  color: var(--fog);
+}
+
+.tip__body dt::before {
+  content: "// ";
+  color: var(--accent);
+}
+
+.tip__body dd {
+  margin: 0.3rem 0 0;
+  color: var(--paper);
+  font-size: 0.95rem;
+}
+
+.tip__body li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.tip__body li + li {
+  margin-top: 0.3rem;
+}
+
+.tip__body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tip__body li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.1rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tip__tool {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ramp-mid);
+  border-radius: 0.5rem;
+  color: var(--ramp-light);
+  font-weight: 600;
+  transition:
+    background var(--duration) var(--ease-out),
+    color var(--duration) var(--ease-out);
+}
+
+.tip__tool + .tip__tool {
+  margin-top: 0.5rem;
+}
+
+.tip__tool::after {
+  content: " \2197";
+}
+
+.tip__tool--site::after {
+  content: " \2192";
+}
+
+.tip__tool:hover,
+.tip__tool:focus-visible {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Phones and tablets: the panel is a sheet that slides up when a section is chosen. */
+@media (max-width: 1099.98px) {
+  .hud.is-ready .hud-panel {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    max-height: 85vh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    background: var(--ink);
+    box-shadow: 0 -1rem 3rem rgb(0 0 0 / 0.5);
+    translate: 0 calc(100% + 1.5rem);
+    visibility: hidden;
+    transition:
+      translate 280ms var(--ease-out),
+      visibility 0s linear 280ms;
+  }
+
+  .hud.is-ready .hud-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hud.is-open .hud-panel {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate 280ms var(--ease-out);
+  }
+
+  .hud.is-ready .hud-panel__close {
+    display: inline-block;
+  }
+
+  .hud.is-ready .tip--idle {
+    display: none;
+  }
+
+  .hud-panel__bar {
+    position: sticky;
+    top: -1.1rem;
+    z-index: 1;
+    margin: -1.1rem -1.25rem 0;
+    padding: 0.8rem 1.25rem 0.7rem;
+    background: var(--ink);
+  }
+}
+
+@media (max-width: 600px) {
+  .paper {
+    padding: 2rem 1.1rem 1.4rem;
+    font-size: 0.78rem;
+  }
+
+  .paper__tag {
+    left: 1.1rem;
+    right: 1.1rem;
+  }
+
+  .rs {
+    margin: 0 -0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+/* Wide screens: resume left, panel right, a line between them. */
+@media (min-width: 1100px) {
+  .hud {
+    grid-template-columns: minmax(0, 44rem) minmax(20rem, 25rem);
+    justify-content: space-between;
+    column-gap: 5rem;
+    align-items: start;
+  }
+
+  /* The panel grows to fit its tip and moves level with the chosen section
+     (translate set by js/resume-guide.js), so it never needs a scrollbar. */
+  .hud-panel {
+    translate: 0 var(--panel-y, 0px);
+  }
+
+  .hud__link {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hud__line {
+    fill: none;
+    stroke: var(--hud-line);
+    stroke-width: 1.5;
+  }
+
+  .hud__dot {
+    fill: var(--hud-line);
+  }
+
+  .hud__ring {
+    fill: none;
+    stroke: var(--hud-line);
+    stroke-width: 1.5;
+  }
+
+  .hud__link:not(.is-on) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hud__link.is-drawing .hud__line {
+    animation: hud-draw 420ms var(--ease-out) both;
+  }
+
+  .hud__link.is-drawing .hud__ring {
+    animation: hud-lock 420ms var(--ease-out) both;
+  }
+
+  .hud-panel {
+    transition: translate 320ms var(--ease-out);
+  }
+
+  .hud.is-ready .tip:not([hidden]) {
+    animation: hud-in 320ms var(--ease-out) both;
+  }
+
+  .paper::before,
+  .paper::after {
+    animation: hud-bracket 700ms var(--ease-out) both;
+  }
+}
+
+@keyframes hud-draw {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hud-lock {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    translate: 0.75rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hud-bracket {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Toolkit band */
+.toolkit {
+  padding: 5rem 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.toolkit__inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.toolkit__title {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+.toolkit__lead {
+  margin-top: 1rem;
+  max-width: 34rem;
+}
+
+.toolkit__btn {
+  margin-top: 1.5rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.toolkit__btn:hover,
+.toolkit__btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.toolkit__steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.toolkit__steps li {
+  position: relative;
+  padding: 1rem 1.1rem 1rem 3.6rem;
+  border: 1px solid rgb(17 17 17 / 0.18);
+  border-radius: 0.75rem;
+  background: var(--snow);
+  counter-increment: step;
+}
+
+.toolkit__steps li::before {
+  content: "0" counter(step);
+  position: absolute;
+  top: 0.85rem;
+  left: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--ramp-mid);
+}
+
+@media (min-width: 860px) {
+  .toolkit__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 4rem;
+  }
+}
