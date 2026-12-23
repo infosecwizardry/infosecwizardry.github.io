@@ -39,9 +39,9 @@
   const modalBody = modal.querySelector(".job-modal__body");
   const modalLink = modal.querySelector(".btn");
   const NOT_FOUND = {
-    Experience: "years of experience", Degree: "degree", Certifications: "certifications", Clearance: "clearance",
+    Experience: "years of experience", Degree: "degree", Certifications: "certifications", Skills: "skills", Clearance: "clearance",
     Citizenship: "citizenship", Pay: "pay", "Work place": "where you work", Shifts: "shifts", Travel: "travel",
-    "Job type": "job type",
+    "Job type": "job type", "The work": "the daily work",
   };
   const where = (job) => [job.company, job.place].join(" · ");
 
