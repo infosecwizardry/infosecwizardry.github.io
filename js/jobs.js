@@ -74,7 +74,7 @@
       });
     }
     facts(need, job, job.need);
-    if (!job.ways.length && !job.need.length) add(need, "p", "", "We found no requirements in this posting.");
+    if (!job.ways.length && !job.need.length) add(need, "p", "", "The posting may ask for skills that are not shown here. Read it before you apply.");
 
     if (job.about.length) {
       const about = add(modalBody, "div", "", "");
