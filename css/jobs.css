@@ -78,6 +78,7 @@
   border-radius: var(--radius-card);
   background: var(--snow);
   overflow-wrap: anywhere;
+  position: relative;
 }
 
 .job-card[hidden] {
@@ -97,18 +98,49 @@
   line-height: 1.3;
 }
 
-.job-card__title a {
-  display: inline-block;
+/* The whole card opens the pop-up; the button in the title is what a keyboard or screen reader reaches. */
+.job-card__open {
   min-height: 2.75rem;
-  padding-block: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-card__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.job-card__open span {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
   text-decoration-color: var(--ramp-purple);
 }
 
-.job-card__title a:hover {
+.job-card:hover .job-card__open {
   color: var(--ramp-deep);
+}
+
+.job-card__open:focus-visible {
+  outline: none;
+}
+
+.job-card__open:focus-visible::after {
+  outline: 0.125rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+.job-card__quick {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.is-strong {
+  font-weight: 700;
 }
 
 .job-card__where {
@@ -139,4 +171,194 @@
   margin-top: 2.5rem;
   max-width: 42rem;
   color: var(--mute);
+}
+
+/* The pop-up: a native dialog, like the roadmap's. Its parts are divs because site.css pads every section. */
+html:has(.job-modal[open]) {
+  overflow: hidden;
+}
+
+.job-modal {
+  width: min(46rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--snow);
+  color: var(--ink);
+}
+
+.job-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.job-modal::backdrop {
+  background: rgb(17 17 17 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job-modal[open],
+  .job-modal[open]::backdrop {
+    animation: job-modal-in var(--duration) var(--ease-out);
+  }
+
+  @keyframes job-modal-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.job-modal__head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 1.5px solid var(--dot);
+}
+
+.job-modal__head .display {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  overflow-wrap: anywhere;
+}
+
+.job-modal__who {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.job-modal__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.job-modal__close svg {
+  width: 0.9rem;
+}
+
+.job-modal__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1.75rem;
+  min-height: 0;
+  padding: 1.5rem 1.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.job-modal__body:focus-visible {
+  outline-offset: -0.25rem;
+}
+
+.job-modal h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.job-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.job-ways li {
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--well);
+}
+
+.job-ways b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.job-ways__note {
+  margin-bottom: 0.6rem;
+}
+
+.job-ways + .job-facts {
+  margin-top: 1rem;
+}
+
+.job-facts > div {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--dot);
+}
+
+.job-facts dt {
+  font-weight: 700;
+}
+
+.job-facts dd p + p {
+  margin-top: 0.35rem;
+}
+
+.job-modal__quiet,
+.job-modal__posted {
+  color: var(--mute);
+}
+
+.job-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  border-top: 1.5px solid var(--dot);
+}
+
+.job-modal__foot .btn {
+  min-height: 2.75rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.job-modal__foot .btn:hover,
+.job-modal__foot .btn:focus-visible {
+  border-color: var(--ramp-deep);
+  background: var(--ramp-deep);
+  color: var(--paper);
+}
+
+.job-modal__close:focus-visible,
+.job-modal__foot .btn:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .job-modal__head,
+  .job-modal__body,
+  .job-modal__foot {
+    padding-inline: 1.15rem;
+  }
+
+  .job-facts > div {
+    grid-template-columns: 1fr;
+  }
+
+  .job-modal__foot .btn {
+    width: 100%;
+  }
 }

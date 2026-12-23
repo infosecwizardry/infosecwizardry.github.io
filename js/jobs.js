@@ -28,23 +28,93 @@
 
   const add = (parent, tag, className, text) => {
     const node = document.createElement(tag);
-    node.className = className;
+    if (className) node.className = className;
     node.textContent = text;
     parent.append(node);
     return node;
   };
 
+  /* The pop-up only lays out what the data file holds: every line in it was written and checked by the job board program. */
+  const modal = document.getElementById("job-modal");
+  const modalBody = modal.querySelector(".job-modal__body");
+  const modalLink = modal.querySelector(".btn");
+  const NOT_FOUND = {
+    Experience: "years of experience", Degree: "degree", Certifications: "certifications", Clearance: "clearance",
+    Citizenship: "citizenship", Pay: "pay", "Work place": "where you work", Shifts: "shifts", Travel: "travel",
+    "Job type": "job type",
+  };
+  const where = (job) => [job.company, job.place].join(" · ");
+
+  const facts = (parent, job, rows) => {
+    if (!rows.length) return;
+    const list = add(parent, "dl", "job-facts", "");
+    rows.forEach(([name, lines]) => {
+      const row = add(list, "div", "", "");
+      add(row, "dt", "", name);
+      const said = add(row, "dd", "", "");
+      lines.forEach((line, n) => add(said, "p", name === "Clearance" && job.active && !n ? "is-strong" : "", line));
+    });
+  };
+
+  const open = (job) => {
+    modal.querySelector(".job-card__type").textContent = job.category;
+    document.getElementById("job-modal-title").textContent = job.title;
+    modal.querySelector(".job-modal__who").textContent = where(job);
+    modalBody.replaceChildren();
+
+    const need = add(modalBody, "div", "", "");
+    add(need, "h3", "", "What you need");
+    if (job.ways.length > 1) add(need, "p", "job-ways__note", "You can qualify any one of these ways:");
+    if (job.ways.length) {
+      const ways = add(need, "ul", "job-ways", "");
+      job.ways.forEach(([amount, who]) => {
+        const way = add(ways, "li", "", "");
+        add(way, "b", "", amount);
+        if (who || /\d/.test(amount)) add(way, "span", "", who || "of experience");
+      });
+    }
+    facts(need, job, job.need);
+    if (!job.ways.length && !job.need.length) add(need, "p", "", "We found no requirements in this posting.");
+
+    if (job.about.length) {
+      const about = add(modalBody, "div", "", "");
+      add(about, "h3", "", "The job");
+      facts(about, job, job.about);
+    }
+
+    const missing = job.missing.map((name) => NOT_FOUND[name]).join(", ");
+    if (missing) add(modalBody, "p", "job-modal__quiet", `We found nothing on: ${missing}. The posting may say more.`);
+    if (job.cut) add(modalBody, "p", "job-modal__quiet", "The posting's text was cut off, so details may be missing.");
+
+    modalLink.href = job.apply || job.url;
+    const site = new URL(job.url).hostname === "www.dice.com" ? "Dice" : "Indeed";
+    modalLink.textContent = job.apply ? "Read the employer's posting" : `Read the posting on ${site}`;
+    modal.querySelector(".job-modal__posted").textContent = `Posted ${day(job.posted)}`;
+    modal.showModal();
+    modalBody.scrollTop = 0;
+  };
+
+  /* A press that starts inside and ends outside (selecting text) does not close it. */
+  let pressed = null;
+  modal.addEventListener("pointerdown", (event) => { pressed = event.target; });
+  modal.addEventListener("click", (event) => { if (event.target === modal && pressed === modal) modal.close(); });
+  modal.querySelector(".job-modal__close").addEventListener("click", () => modal.close());
+
   const cards = jobs.map((job) => {
     const card = document.createElement("li");
     card.className = "job-card";
     add(card, "p", "job-card__type", job.category);
-    const link = add(add(card, "h3", "job-card__title", ""), "a", "", job.title);
-    link.href = job.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    add(card, "p", "job-card__where", [job.company, job.place].join(" · "));
+    const button = add(add(card, "h3", "job-card__title", ""), "button", "job-card__open", "");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    add(button, "span", "", job.title);
+    button.addEventListener("click", () => open(job));
+    add(card, "p", "job-card__where", where(job));
     if (job.work) add(card, "p", "job-card__work", job.work);
-    if (job.facts) add(card, "p", "job-card__facts", job.facts);
+    const quick = add(card, "div", "job-card__quick", "");
+    if (job.active) add(quick, "p", "is-strong", `Needs an active ${job.active} clearance`);
+    add(quick, "p", "", job.years);
+    if (job.pay) add(quick, "p", "", job.pay);
     add(card, "p", "job-card__posted", `Posted ${day(job.posted)}`);
     list.append(card);
     return { card, job, words: searchable(job) };

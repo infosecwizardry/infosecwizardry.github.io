@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css?v=23" />
-    <link rel="stylesheet" href="css/jobs.css?v=1" />
+    <link rel="stylesheet" href="css/jobs.css?v=2" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -114,6 +114,24 @@
           </p>
         </div>
       </section>
+
+      <dialog class="job-modal" id="job-modal" aria-labelledby="job-modal-title">
+        <div class="job-modal__head">
+          <div>
+            <p class="job-card__type"></p>
+            <h2 class="display" id="job-modal-title"></h2>
+            <p class="job-modal__who"></p>
+          </div>
+          <button class="job-modal__close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 23" fill="currentColor" aria-hidden="true"><path d="M.56 3.54 19.65 22.63l3.53-3.54L4.09 0 .56 3.54Zm22.07 0L3.54 22.63 0 19.09 19.09 0l3.54 3.54Z" /></svg>
+          </button>
+        </div>
+        <div class="job-modal__body" tabindex="0" role="region" aria-label="Job details"></div>
+        <div class="job-modal__foot">
+          <a class="btn" target="_blank" rel="noopener"></a>
+          <p class="job-modal__posted"></p>
+        </div>
+      </dialog>
     </main>
     <footer class="footer page-fade">
       <div class="wrap">
@@ -132,7 +150,7 @@
     </footer>
 
     <script src="js/site.js?v=9" defer></script>
-    <script src="js/jobs-data.js" defer></script>
-    <script src="js/jobs.js?v=1" defer></script>
+    <script src="js/jobs-data.js?v=2" defer></script>
+    <script src="js/jobs.js?v=2" defer></script>
   </body>
 </html>
