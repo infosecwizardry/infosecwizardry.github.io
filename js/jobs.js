@@ -38,21 +38,57 @@
   const modal = document.getElementById("job-modal");
   const modalBody = modal.querySelector(".job-modal__body");
   const modalLink = modal.querySelector(".btn");
-  const NOT_FOUND = {
-    Experience: "years of experience", Degree: "degree", Certifications: "certifications", Skills: "skills", Clearance: "clearance",
-    Citizenship: "citizenship", Pay: "pay", "Work place": "where you work", Shifts: "shifts", Travel: "travel",
-    "Job type": "job type", "The work": "the daily work",
-  };
+  /* The rows a job may lack without a row of its own saying so. */
+  const ALSO = { Citizenship: "citizenship", Shifts: "shifts", Travel: "travel" };
   const where = (job) => [job.company, job.place].join(" · ");
 
-  const facts = (parent, job, rows) => {
-    if (!rows.length) return;
+  const NONE = "None listed";
+  const CHECK = "Check the posting.";
+  /* Rows every job has, in this order, so two jobs can be compared. */
+  const ALWAYS = {
+    need: ["Experience", "Degree", "Certifications", "Skills", "Clearance"],
+    about: ["Daily work", "Pay", "Work place", "Job type"],
+  };
+  const upper = (name) => (/^[a-z]+(?=$|[ ,/-])/.test(name) ? name[0].toUpperCase() + name.slice(1) : name);
+  const blank = (name) => (name === "Experience" ? "No years listed" : NONE);
+
+  const bullets = (parent, items, className) => {
+    const list = add(parent, "ul", className, "");
+    items.forEach((item) => add(list, "li", "", item));
+  };
+
+  /* A line is a sentence, or a group of names with its label and a remark. A line that only sends the reader to the posting
+     is set quieter; it keeps its place, so "Most of the work is of another kind" stays first. */
+  const answer = (cell, lines, strong) => {
+    const quiet = (line) => lines.length > 1 && line.endsWith(CHECK);
+    const plain = lines.filter((line) => !line.names && !quiet(line));
+    let sentences = null;
+    lines.forEach((line) => {
+      if (line.names) {
+        add(cell, "p", "job-facts__group", line.label);
+        bullets(cell, line.names.map(upper), "job-list job-list--names");
+        if (line.note) add(cell, "p", "job-facts__note", line.note);
+      } else if (quiet(line)) {
+        add(cell, "p", "job-facts__note", line);
+      } else {
+        const bold = strong && line === plain[0] ? "is-strong" : "";
+        if (plain.length > 1) sentences ??= add(cell, "ul", "job-list", "");
+        add(sentences ?? cell, sentences ? "li" : "p", bold, line);
+      }
+    });
+  };
+
+  /* "None listed" stands only where the job was read for a detail and the posting has none. */
+  const facts = (parent, job, part) => {
+    const said = new Map(job[part]);
+    const names = [...new Set([...ALWAYS[part], ...said.keys()])].filter((name) => said.has(name) || job.missing.includes(name));
     const list = add(parent, "dl", "job-facts", "");
-    rows.forEach(([name, lines]) => {
+    names.forEach((name) => {
       const row = add(list, "div", "", "");
       add(row, "dt", "", name);
-      const said = add(row, "dd", "", "");
-      lines.forEach((line, n) => add(said, "p", name === "Clearance" && job.active && !n ? "is-strong" : "", line));
+      const cell = add(row, "dd", "", "");
+      if (said.has(name)) answer(cell, said.get(name), name === "Clearance" && job.active);
+      else add(cell, "p", "is-none", blank(name));
     });
   };
 
@@ -73,17 +109,14 @@
         if (who || /\d/.test(amount)) add(way, "span", "", who || "of experience");
       });
     }
-    facts(need, job, job.need);
-    if (!job.ways.length && !job.need.length) add(need, "p", "", "The posting may ask for skills that are not shown here. Read it before you apply.");
+    facts(need, job, "need");
 
-    if (job.about.length) {
-      const about = add(modalBody, "div", "", "");
-      add(about, "h3", "", "The job");
-      facts(about, job, job.about);
-    }
+    const about = add(modalBody, "div", "", "");
+    add(about, "h3", "", "The job");
+    facts(about, job, "about");
 
-    const missing = job.missing.map((name) => NOT_FOUND[name]).join(", ");
-    if (missing) add(modalBody, "p", "job-modal__quiet", `We found nothing on: ${missing}. The posting may say more.`);
+    const missing = job.missing.filter((name) => ALSO[name]).map((name) => ALSO[name]);
+    if (missing.length) add(modalBody, "p", "job-modal__quiet", `Also not listed: ${missing.join(", ")}.`);
     if (job.cut) add(modalBody, "p", "job-modal__quiet", "The posting's text was cut off, so details may be missing.");
 
     modalLink.href = job.apply || job.url;
@@ -110,11 +143,17 @@
     add(button, "span", "", job.title);
     button.addEventListener("click", () => open(job));
     add(card, "p", "job-card__where", where(job));
-    if (job.work) add(card, "p", "job-card__work", job.work);
-    const quick = add(card, "div", "job-card__quick", "");
-    if (job.active) add(quick, "p", "is-strong", `Needs an active ${job.active} clearance`);
-    add(quick, "p", "", job.years);
-    if (job.pay) add(quick, "p", "", job.pay);
+    const quick = add(card, "dl", "job-card__facts", "");
+    const fact = (name, text, className) => {
+      const row = add(quick, "div", "", "");
+      const none = !text && job.missing.includes(name);
+      add(row, "dt", "", name);
+      add(row, "dd", none ? "is-none" : className, text || (none ? blank(name) : "Check the posting"));
+    };
+    if (job.active) fact("Clearance", `Active ${job.active} needed`, "is-strong");
+    fact("Experience", ["No years listed", "Years: check the posting"].includes(job.years) ? "" : job.years, "");
+    fact("Pay", job.pay, "");
+    fact("Work place", job.work && job.work[0].toUpperCase() + job.work.slice(1), "");
     const posted = add(card, "p", "job-card__posted", job.new ? "" : `Posted ${day(job.posted)}`);
     if (job.new) {
       add(posted, "b", "", "New.");
