@@ -167,6 +167,10 @@
   font-size: 0.875rem;
 }
 
+.job-card__posted b {
+  color: var(--ink);
+}
+
 .jobs__note {
   margin-top: 2.5rem;
   max-width: 42rem;

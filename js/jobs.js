@@ -1,7 +1,7 @@
 /* Entry-level jobs page. js/jobs-data.js is written by the job board program and holds text taken from job sites,
    so every value goes in as text, never as HTML. */
 (() => {
-  const { checked, jobs } = window.JOBS;
+  const { checked, unchecked, jobs } = window.JOBS;
   const list = document.getElementById("job-cards");
   const count = document.getElementById("jobs-count");
   const filters = document.getElementById("jobs-filters");
@@ -115,7 +115,11 @@
     if (job.active) add(quick, "p", "is-strong", `Needs an active ${job.active} clearance`);
     add(quick, "p", "", job.years);
     if (job.pay) add(quick, "p", "", job.pay);
-    add(card, "p", "job-card__posted", `Posted ${day(job.posted)}`);
+    const posted = add(card, "p", "job-card__posted", job.new ? "" : `Posted ${day(job.posted)}`);
+    if (job.new) {
+      add(posted, "b", "", "New.");
+      posted.append(` Posted ${day(job.posted)}`);
+    }
     list.append(card);
     return { card, job, words: searchable(job) };
   });
@@ -141,7 +145,8 @@
       one.card.hidden = !fits;
       shown += fits;
     });
-    count.textContent = `${shown} of ${jobs.length} jobs. Last checked ${day(checked)}.`;
+    const open = unchecked ? ` We could not check whether ${unchecked} of them are still open.` : "";
+    count.textContent = `${shown} of ${jobs.length} jobs. Last checked ${day(checked)}.${open}`;
   };
 
   filters.addEventListener("input", show);
