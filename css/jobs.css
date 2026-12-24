@@ -379,6 +379,26 @@ html:has(.job-modal[open]) {
   color: var(--mute);
 }
 
+.job-facts__more {
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--ramp-purple);
+  cursor: pointer;
+}
+
+.job-facts__more:hover {
+  color: var(--ramp-deep);
+}
+
+.job-facts__more + p {
+  margin-top: 0.35rem;
+}
+
 .job-modal__quiet,
 .job-modal__posted {
   color: var(--mute);
@@ -408,6 +428,8 @@ html:has(.job-modal[open]) {
 }
 
 .job-modal__close:focus-visible,
+.job-facts__more:focus-visible,
+.job-list li:focus-visible,
 .job-modal__foot .btn:focus-visible {
   outline-color: var(--ink);
 }

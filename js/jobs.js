@@ -55,9 +55,27 @@
   const bullets = (parent, items, className) => {
     const list = add(parent, "ul", className, "");
     items.forEach((item) => add(list, "li", "", item));
+    return list;
   };
 
-  /* A line is a sentence, or a group of names with its label and a remark. A line that only sends the reader to the posting
+  /* A posting can name forty duties. The main ones come first in the data, so a long list starts with those and a button
+     brings the rest. The button leaves with it, and the focus goes to the first line that came. */
+  const FIRST = 15;
+  const duties = (parent, items) => {
+    const rest = [...bullets(parent, items, "job-list").children].slice(FIRST);
+    if (rest.length < 3) return;
+    rest.forEach((item) => { item.hidden = true; });
+    const more = add(parent, "button", "job-facts__more", `Show all ${items.length} duties`);
+    more.type = "button";
+    more.addEventListener("click", () => {
+      rest.forEach((item) => { item.hidden = false; });
+      rest[0].tabIndex = -1;
+      rest[0].focus({ preventScroll: true });
+      more.remove();
+    });
+  };
+
+  /* A line is a sentence, or a group of names with its label and a remark; duties are a group without a label. A line that only sends the reader to the posting
      is set quieter; it keeps its place, so "Most of the work is of another kind" stays first. */
   const answer = (cell, lines, strong) => {
     const quiet = (line) => lines.length > 1 && line.endsWith(CHECK);
@@ -65,8 +83,10 @@
     let sentences = null;
     lines.forEach((line) => {
       if (line.names) {
-        add(cell, "p", "job-facts__group", line.label);
-        bullets(cell, line.names.map(upper), "job-list job-list--names");
+        if (line.label) {
+          add(cell, "p", "job-facts__group", line.label);
+          bullets(cell, line.names.map(upper), "job-list job-list--names");
+        } else duties(cell, line.names);
         if (line.note) add(cell, "p", "job-facts__note", line.note);
       } else if (quiet(line)) {
         add(cell, "p", "job-facts__note", line);
