@@ -35,7 +35,13 @@
 
 @media (min-width: 768px) {
   .jobs__filters {
-    grid-template-columns: 2fr 1.5fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .jobs__filters {
+    grid-template-columns: 1.6fr 1.5fr 1fr 1fr;
   }
 }
 

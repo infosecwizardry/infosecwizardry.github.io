@@ -11,19 +11,21 @@
   /* A card says "TX". Someone looking for Texas types either one. */
   const STATES = {
     AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
-    CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
+    CO: "Colorado", CT: "Connecticut", DC: "Washington, DC", DE: "Delaware", FL: "Florida", GA: "Georgia", GU: "Guam",
     HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
     KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
     MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri",
     MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
     NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
-    OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
+    OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", PR: "Puerto Rico", RI: "Rhode Island", SC: "South Carolina",
     SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont",
     VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
   };
+  /* Every place of a job as [town, state's code]. The line on the card stops at three. */
+  const places = (job) => job.places || [];
   const searchable = (job) => {
-    const states = job.place.split(/[^A-Za-z]+/).map((part) => STATES[part] || "");
-    return ` ${[job.title, job.company, job.place, ...states].join(" ")}`.toLowerCase().replace(/[^a-z0-9+]+/g, " ");
+    const named = places(job).flatMap(([town, state]) => [town, state, STATES[state] || ""]);
+    return ` ${[job.title, job.company, job.place, ...named].join(" ")}`.toLowerCase().replace(/[^a-z0-9+]+/g, " ");
   };
 
   const add = (parent, tag, className, text) => {
@@ -41,6 +43,13 @@
   /* The rows a job may lack without a row of its own saying so. */
   const ALSO = { Citizenship: "citizenship", Shifts: "shifts", Travel: "travel" };
   const where = (job) => [job.company, job.place].join(" · ");
+  /* The card's line may end in "+5 more". The pop-up names them all, so it is clear why a job is found under a state. */
+  const everyPlace = (job) => {
+    if (!/\+\d+ more$/.test(job.place)) return job.place;
+    return places(job)
+      .map(([town, state]) => (town ? [town, state].filter(Boolean).join(", ") : STATES[state]))
+      .join("; ");
+  };
 
   const NONE = "None listed";
   const CHECK = "Check the posting.";
@@ -115,7 +124,7 @@
   const open = (job) => {
     modal.querySelector(".job-card__type").textContent = job.category;
     document.getElementById("job-modal-title").textContent = job.title;
-    modal.querySelector(".job-modal__who").textContent = where(job);
+    modal.querySelector(".job-modal__who").textContent = [job.company, everyPlace(job)].join(" · ");
     modalBody.replaceChildren();
 
     const need = add(modalBody, "div", "", "");
@@ -183,29 +192,49 @@
     return { card, job, words: searchable(job) };
   });
 
-  const options = (name, values) => {
-    [...new Set(values)].filter(Boolean).sort().forEach((value) => {
-      filters.elements[name].add(new Option(value, value));
-    });
+  /* What a job is found under in each filter. "Hybrid or on-site" is both. A job that is found under nothing has a choice of its
+     own, NONE_KNOWN, and the line above the list counts it when another choice hides it. */
+  const NONE_KNOWN = "none";
+  const kinds = {
+    category: (job) => [job.category],
+    work: (job) => (job.work ? job.work.split(" or ").map((one) => (one === "remote" ? "fully remote" : one)) : []),
+    state: (job) => places(job).map(([, state]) => state).filter(Boolean),
   };
-  options("category", jobs.map((job) => job.category));
-  options("work", jobs.map((job) => job.work));
+  const label = {
+    category: (value) => value,
+    work: (value) => value[0].toUpperCase() + value.slice(1),
+    state: (value) => STATES[value],
+  };
+  const unknown = { work: "None listed or unclear", state: "No state, often remote" };
+  const lacks = { work: "clear work place", state: "state" };
+  Object.keys(kinds).forEach((name) => {
+    const found = jobs.map(kinds[name]);
+    const choices = [...new Set(found.flat())].map((value) => [label[name](value), value]).sort(([a], [b]) => a.localeCompare(b));
+    if (found.some((one) => !one.length)) choices.push([unknown[name], NONE_KNOWN]);
+    choices.forEach(([text, value]) => filters.elements[name].add(new Option(text, value)));
+    cards.forEach((one, index) => (one[name] = found[index]));
+  });
 
   const show = () => {
     const words = filters.elements.words.value.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean);
-    const category = filters.elements.category.value;
-    const work = filters.elements.work.value;
+    const picked = Object.keys(kinds)
+      .map((name) => [name, filters.elements[name].value])
+      .filter(([, value]) => value);
     let shown = 0;
+    let silent = 0;
     cards.forEach((one) => {
-      const fits =
-        words.every((word) => one.words.includes(` ${word}`)) &&
-        (!category || one.job.category === category) &&
-        (!work || one.job.work === work);
-      one.card.hidden = !fits;
-      shown += fits;
+      const said = words.every((word) => one.words.includes(` ${word}`));
+      const misses = picked.filter(([name, value]) =>
+        value === NONE_KNOWN ? one[name].length : !one[name].includes(value),
+      );
+      one.card.hidden = !said || misses.length > 0;
+      shown += !one.card.hidden;
+      silent += said && misses.length > 0 && misses.every(([name, value]) => value !== NONE_KNOWN && !one[name].length);
     });
-    const open = unchecked ? ` We could not check whether ${unchecked} of them are still open.` : "";
-    count.textContent = `${shown} of ${jobs.length} jobs. Last checked ${day(checked)}.${open}`;
+    const open = unchecked ? ` We could not check whether ${unchecked} of the ${jobs.length} are still open.` : "";
+    const what = picked.filter(([name, value]) => lacks[name] && value !== NONE_KNOWN).map(([name]) => lacks[name]);
+    const more = silent ? ` ${silent} other ${silent === 1 ? "job does" : "jobs do"} not list a ${what.join(" or ")}.` : "";
+    count.textContent = `${shown} of ${jobs.length} jobs.${more} Last checked ${day(checked)}.${open}`;
   };
 
   filters.addEventListener("input", show);
