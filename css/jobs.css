@@ -35,7 +35,13 @@
 
 @media (min-width: 768px) {
   .jobs__filters {
-    grid-template-columns: 2fr 1.5fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .jobs__filters {
+    grid-template-columns: 1.6fr 1.5fr 1fr 1fr;
   }
 }
 
@@ -78,6 +84,7 @@
   border-radius: var(--radius-card);
   background: var(--snow);
   overflow-wrap: anywhere;
+  position: relative;
 }
 
 .job-card[hidden] {
@@ -97,46 +104,359 @@
   line-height: 1.3;
 }
 
-.job-card__title a {
-  display: inline-block;
+/* The whole card opens the pop-up; the button in the title is what a keyboard or screen reader reaches. */
+.job-card__open {
   min-height: 2.75rem;
-  padding-block: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-card__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.job-card__open span {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
   text-decoration-color: var(--ramp-purple);
 }
 
-.job-card__title a:hover {
+.job-card:hover .job-card__open {
   color: var(--ramp-deep);
+}
+
+.job-card__open:focus-visible {
+  outline: none;
+}
+
+.job-card__open:focus-visible::after {
+  outline: 0.125rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+/* The same facts in the same order, lined up at the foot of every card. */
+.job-card__facts {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--dot);
+}
+
+.job-card__facts > div {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr;
+  gap: 0.75rem;
+}
+
+.job-card__facts dt,
+.is-none {
+  color: var(--mute);
+}
+
+.is-strong {
+  font-weight: 700;
 }
 
 .job-card__where {
   font-weight: 600;
 }
 
-.job-card__work::first-letter {
-  text-transform: uppercase;
-}
-
-.job-card__work {
-  width: max-content;
-  max-width: 100%;
-  padding: 0.15rem 0.75rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 1rem;
-  font-size: 0.875rem;
-}
-
 .job-card__posted {
-  margin-top: auto;
   padding-top: 0.5rem;
   color: var(--mute);
   font-size: 0.875rem;
+}
+
+.job-card__posted b {
+  color: var(--ink);
 }
 
 .jobs__note {
   margin-top: 2.5rem;
   max-width: 42rem;
   color: var(--mute);
+}
+
+/* The pop-up: a native dialog, like the roadmap's. Its parts are divs because site.css pads every section. */
+html:has(.job-modal[open]) {
+  overflow: hidden;
+}
+
+.job-modal {
+  width: min(46rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--snow);
+  color: var(--ink);
+}
+
+.job-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.job-modal::backdrop {
+  background: rgb(17 17 17 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job-modal[open],
+  .job-modal[open]::backdrop {
+    animation: job-modal-in var(--duration) var(--ease-out);
+  }
+
+  @keyframes job-modal-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.job-modal__head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 1.5px solid var(--dot);
+}
+
+.job-modal__head .display {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  overflow-wrap: anywhere;
+}
+
+.job-modal__who {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.job-modal__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.job-modal__close svg {
+  width: 0.9rem;
+}
+
+.job-modal__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2.5rem;
+  min-height: 0;
+  padding: 1.5rem 1.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.job-modal__body:focus-visible {
+  outline-offset: -0.25rem;
+}
+
+/* Section titles in the page's display type, over a heavy line. The labels of the rows step back. */
+.job-modal h3 {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.job-ways {
+  display: grid;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.job-ways li {
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--well);
+}
+
+.job-ways b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.job-ways__note {
+  margin-top: 1rem;
+}
+
+.job-ways__note + .job-ways {
+  margin-top: 0.6rem;
+}
+
+.job-ways + .job-facts {
+  margin-top: 0.5rem;
+}
+
+.job-facts > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--dot);
+}
+
+.job-facts > div:first-child {
+  border-top: 0;
+}
+
+.job-facts dt {
+  color: var(--mute);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.job-facts dd p + p {
+  margin-top: 0.35rem;
+}
+
+.job-list {
+  padding-left: 1.1rem;
+  list-style: square;
+}
+
+.job-list li {
+  padding-left: 0.15rem;
+}
+
+.job-list li::marker {
+  color: var(--ramp-mid);
+}
+
+.job-list li + li {
+  margin-top: 0.3rem;
+}
+
+.job-list--names {
+  columns: 2 11rem;
+  column-gap: 1.75rem;
+}
+
+.job-list--names li {
+  break-inside: avoid;
+}
+
+.job-facts dd .job-facts__group {
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.job-facts dd .job-list + p {
+  margin-top: 0.6rem;
+}
+
+.job-facts dd .job-list + .job-facts__group,
+.job-facts dd .job-facts__note + .job-facts__group {
+  margin-top: 1.1rem;
+}
+
+.job-facts__note {
+  color: var(--mute);
+}
+
+.job-facts__more {
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--ramp-purple);
+  cursor: pointer;
+}
+
+.job-facts__more:hover {
+  color: var(--ramp-deep);
+}
+
+.job-facts__more + p {
+  margin-top: 0.35rem;
+}
+
+.job-modal__quiet,
+.job-modal__posted {
+  color: var(--mute);
+}
+
+.job-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  border-top: 1.5px solid var(--dot);
+}
+
+.job-modal__foot .btn {
+  min-height: 2.75rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.job-modal__foot .btn:hover,
+.job-modal__foot .btn:focus-visible {
+  border-color: var(--ramp-deep);
+  background: var(--ramp-deep);
+  color: var(--paper);
+}
+
+.job-modal__close:focus-visible,
+.job-facts__more:focus-visible,
+.job-list li:focus-visible,
+.job-modal__foot .btn:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .job-modal__head,
+  .job-modal__body,
+  .job-modal__foot {
+    padding-inline: 1.15rem;
+  }
+
+  .job-facts > div {
+    grid-template-columns: 1fr;
+  }
+
+  .job-list--names {
+    columns: 2 8.5rem;
+    column-gap: 1rem;
+  }
+
+  .job-modal__foot .btn {
+    width: 100%;
+  }
 }
